@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Lift Test Sheets</title>
+<meta name="description" content="BS 8486 lift examination and test sheets — fill on site, export as PDF.">
+<meta name="theme-color" content="#0a1a3c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lift Sheets">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Deep blue & white — instrument-plate on a navy field */
+  --bg:#0a1a3c;          /* page: deep blue */
+  --bg-2:#0e2354;        /* secondary deep blue (gradients, bars) */
+  --surface:#ffffff;     /* cards */
+  --surface-alt:#eef2fb; /* card sub-headers / inset areas */
+  --line:#d7deef;        /* borders on white */
+  --line-on-dark:rgba(255,255,255,.18);
+  --ink:#0a1a3c;         /* text on white */
+  --ink-muted:#5b6788;   /* secondary text on white */
+  --ink-faint:#93a0c2;   /* tertiary text on white */
+  --paper:#ffffff;       /* text on deep blue */
+  --paper-muted:#aebbe0; /* secondary text on deep blue */
+  --accent:#2454e0;      /* blue accent (on white) */
+  --accent-dim:#173aa0;
+  --accent-on-dark:#7fa0ff; /* accent readable on deep blue */
+  --good:#1f9d63;
+  --good-dim:#166b45;
+  --bad:#c0392b;
+  --mono:'IBM Plex Mono',monospace;
+  --disp:'Oswald',sans-serif;
+  --body:'Inter',sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:radial-gradient(circle at 18% -10%, var(--bg-2), var(--bg) 60%);
+  color:var(--paper);
+  font-family:var(--body);
+  min-height:100vh;
+  -webkit-tap-highlight-color:transparent;
+}
+button{font-family:inherit;}
+::selection{background:var(--accent);color:#fff;}
+
+/* ---------- App shell ---------- */
+#app{max-width:760px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;}
+
+/* ---------- Home screen ---------- */
+.home-header{padding:36px 20px 18px;}
+.home-eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--accent-on-dark);
+  text-transform:uppercase;display:flex;align-items:center;gap:8px;
+}
+.home-eyebrow::before{content:"";width:18px;height:2px;background:var(--accent-on-dark);display:inline-block;}
+.home-title{
+  font-family:var(--disp);font-weight:700;font-size:34px;letter-spacing:.01em;
+  margin:10px 0 6px;line-height:1.05;text-transform:uppercase;color:var(--paper);
+}
+.home-sub{color:var(--paper-muted);font-size:14.5px;line-height:1.5;max-width:48ch;}
+.install-btn{
+  margin-top:16px;background:#ffffff;color:var(--accent-dim);border:none;border-radius:8px;
+  padding:10px 16px;font-weight:700;font-size:13px;cursor:pointer;font-family:var(--body);
+  display:inline-flex;align-items:center;gap:6px;
+}
+.install-btn:active{transform:scale(.97);}
+
+.plate-grid{padding:6px 20px 40px;display:grid;grid-template-columns:1fr;gap:16px;}
+@media(min-width:560px){.plate-grid{grid-template-columns:1fr 1fr;}}
+
+.plate{
+  position:relative;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:20px 20px 18px;
+  text-align:left;
+  cursor:pointer;
+  transition:transform .15s ease, box-shadow .15s ease;
+  -webkit-appearance:none;appearance:none;color:inherit;
+  display:flex;flex-direction:column;gap:10px;min-height:150px;
+  box-shadow:0 10px 26px rgba(4,12,36,.28);
+}
+.plate:active{transform:scale(.98);}
+.plate:hover{box-shadow:0 14px 30px rgba(4,12,36,.36);}
+.plate .rivet{
+  position:absolute;width:6px;height:6px;border-radius:50%;
+  background:var(--line);box-shadow:inset 0 1px 1px rgba(10,26,60,.25);
+}
+.plate .rivet.tl{top:9px;left:9px;} .plate .rivet.tr{top:9px;right:9px;}
+.plate .rivet.bl{bottom:9px;left:9px;} .plate .rivet.br{bottom:9px;right:9px;}
+.plate-code{
+  font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.05em;font-weight:600;
+}
+.plate-name{
+  font-family:var(--disp);font-weight:600;font-size:17px;text-transform:uppercase;
+  letter-spacing:.005em;line-height:1.22;color:var(--ink);
+}
+.plate-desc{color:var(--ink-muted);font-size:13px;line-height:1.45;flex:1;}
+.plate-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  font-family:var(--mono);font-size:11px;color:var(--ink-faint);
+  border-top:1px solid var(--line);padding-top:10px;margin-top:auto;
+}
+.plate-foot .go{color:var(--accent);font-weight:700;}
+
+.home-footer-note{
+  padding:0 20px 32px;color:var(--paper-muted);font-size:12px;line-height:1.6;
+}
+
+/* ---------- Sheet screen ---------- */
+.sheet-header{
+  position:sticky;top:0;z-index:20;
+  background:linear-gradient(180deg, var(--bg-2), var(--bg));
+  border-bottom:1px solid var(--line-on-dark);
+  padding:12px 16px;display:flex;align-items:center;gap:12px;
+}
+.back-btn{
+  background:rgba(255,255,255,.08);border:1px solid var(--line-on-dark);color:var(--paper);
+  width:36px;height:36px;border-radius:7px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;flex-shrink:0;font-size:18px;
+}
+.back-btn:active{transform:scale(.94);}
+.sheet-header-text{flex:1;min-width:0;}
+.sheet-header-code{font-family:var(--mono);font-size:11px;color:var(--accent-on-dark);letter-spacing:.06em;}
+.sheet-header-title{font-family:var(--disp);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--paper);}
+
+.gauge-wrap{position:relative;width:46px;height:46px;flex-shrink:0;}
+.gauge-wrap svg{transform:rotate(-90deg);}
+.gauge-pct{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:10.5px;color:var(--paper);font-weight:600;
+}
+
+.sheet-body{padding:18px 16px 140px;background:var(--bg);}
+.info-banner{
+  background:rgba(255,255,255,.06);border:1px solid var(--line-on-dark);border-left:3px solid var(--accent-on-dark);
+  border-radius:6px;padding:12px 14px;margin-bottom:20px;color:var(--paper-muted);font-size:12.5px;line-height:1.6;
+}
+
+.table-block{margin-bottom:30px;}
+.table-title{
+  font-family:var(--disp);font-weight:600;font-size:17px;text-transform:uppercase;
+  letter-spacing:.01em;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line-on-dark);
+  color:var(--paper);
+}
+
+.section-block{
+  background:var(--surface);border:1px solid var(--line);border-radius:8px;
+  margin-bottom:14px;overflow:hidden;
+  box-shadow:0 8px 22px rgba(4,12,36,.22);
+}
+.section-title{
+  font-family:var(--body);font-weight:700;font-size:13.5px;color:var(--ink);
+  padding:12px 14px;background:var(--surface-alt);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.section-title .sec-na{display:flex;align-items:center;gap:6px;font-weight:500;font-size:11.5px;color:var(--ink-muted);}
+
+.item-row{
+  padding:13px 14px;border-bottom:1px solid var(--line);
+  display:flex;flex-direction:column;gap:9px;
+}
+.item-row:last-child{border-bottom:none;}
+.item-row.sub{padding-left:28px;background:var(--surface-alt);}
+.item-top{display:flex;gap:10px;align-items:flex-start;}
+.item-num{
+  font-family:var(--mono);font-size:12px;color:var(--accent);flex-shrink:0;padding-top:1px;min-width:16px;font-weight:600;
+}
+.item-text{font-size:13.5px;line-height:1.5;color:var(--ink);}
+.item-note{font-size:11.5px;color:var(--ink-muted);font-style:italic;margin-top:4px;line-height:1.5;}
+
+.controls-row{display:flex;flex-wrap:wrap;gap:8px;padding-left:26px;}
+
+/* toggle pill (Yes / N/A) */
+.pill{
+  display:flex;align-items:center;gap:6px;
+  background:var(--surface-alt);border:1px solid var(--line);border-radius:20px;
+  padding:6px 13px 6px 10px;cursor:pointer;user-select:none;font-size:12.5px;font-weight:600;
+  color:var(--ink-muted);transition:all .12s ease;
+}
+.pill .dot{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--ink-faint);flex-shrink:0;position:relative;}
+.pill.checked{color:var(--ink);border-color:var(--good-dim);background:rgba(31,157,99,.10);}
+.pill.checked .dot{background:var(--good);border-color:var(--good);}
+.pill.checked .dot::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;}
+.pill.na.checked{border-color:var(--accent-dim);background:rgba(36,84,224,.10);color:var(--ink);}
+.pill.na.checked .dot{background:var(--accent);border-color:var(--accent);}
+.pill.na.checked .dot::after{content:"—";color:#fff;}
+.pill:active{transform:scale(.96);}
+
+/* text / number field */
+.field{display:flex;align-items:center;gap:7px;}
+.field-label{font-size:11.5px;color:var(--ink-muted);font-weight:600;white-space:nowrap;}
+.field input{
+  background:var(--surface);border:1px solid var(--line);color:var(--ink);
+  border-radius:6px;padding:7px 9px;font-size:13px;font-family:var(--mono);
+  width:100px;
+}
+.field input:focus{outline:none;border-color:var(--accent);}
+.field input.wide{width:180px;}
+.field input.narrow{width:64px;}
+.field .unit{font-size:11.5px;color:var(--ink-faint);font-family:var(--mono);}
+
+/* grid table (9.1) */
+.grid-table-wrap{overflow-x:auto;padding:4px 14px 14px;}
+table.speed-grid{border-collapse:collapse;width:100%;min-width:640px;font-size:11.5px;}
+table.speed-grid th, table.speed-grid td{border:1px solid var(--line);padding:6px 7px;text-align:center;}
+table.speed-grid th{background:var(--surface-alt);color:var(--ink-muted);font-weight:600;font-size:10.5px;text-transform:uppercase;letter-spacing:.03em;}
+table.speed-grid td.rowlabel{background:var(--surface-alt);font-weight:600;text-align:left;color:var(--ink);}
+table.speed-grid input{
+  width:100%;background:var(--surface);border:1px solid var(--line);color:var(--ink);
+  border-radius:4px;padding:5px 4px;font-family:var(--mono);font-size:11.5px;text-align:center;
+}
+
+/* signature block for Table "confirmation" style */
+.sig-grid{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.sig-grid .field-label{display:block;margin-bottom:4px;}
+.sig-grid input{width:100%;}
+
+/* bottom action bar */
+.bottom-bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;
+  background:linear-gradient(0deg, var(--bg), rgba(10,26,60,.94));
+  border-top:1px solid var(--line-on-dark);
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;gap:12px;
+  max-width:760px;margin:0 auto;
+}
+.bottom-progress{flex:1;}
+.bottom-progress-track{height:6px;background:rgba(255,255,255,.12);border-radius:4px;overflow:hidden;border:1px solid var(--line-on-dark);}
+.bottom-progress-fill{height:100%;background:linear-gradient(90deg,var(--accent-dim),var(--accent-on-dark));border-radius:4px;transition:width .2s ease;}
+.bottom-progress-label{font-family:var(--mono);font-size:10.5px;color:var(--paper-muted);margin-top:5px;}
+.pdf-btn{
+  background:#ffffff;color:var(--accent-dim);border:none;border-radius:8px;
+  padding:12px 18px;font-weight:700;font-size:13.5px;cursor:pointer;flex-shrink:0;
+  display:flex;align-items:center;gap:8px;font-family:var(--body);
+}
+.pdf-btn:active{transform:scale(.97);}
+.pdf-btn:disabled{opacity:.5;}
+.pdf-btn .spin{width:14px;height:14px;border:2px solid rgba(23,58,160,.25);border-top-color:var(--accent-dim);border-radius:50%;animation:spin .7s linear infinite;display:none;}
+.pdf-btn.loading .spin{display:inline-block;}
+.pdf-btn.loading .label{display:none;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+.toast{
+  position:fixed;left:50%;bottom:92px;transform:translateX(-50%);
+  background:var(--good);color:#fff;padding:10px 18px;border-radius:24px;
+  font-size:13px;font-weight:700;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.4);
+  opacity:0;pointer-events:none;transition:opacity .25s ease, transform .25s ease;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-4px);}
+
+.reset-link{
+  display:inline-block;margin:6px 0 26px;color:var(--paper-muted);font-size:12px;
+  text-decoration:underline;cursor:pointer;background:none;border:none;font-family:inherit;padding:0;
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@5.0.8/dist/jspdf.plugin.autotable.min.js"></script>
+<script>
+// ===================== Helpers =====================
+function it(num, text, fields, note){ return {num:num||null, text:text||'', fields:fields||[], note:note||null}; }
+function yn(){ return {kind:'yesna'}; }
+function y(){ return {kind:'yes'}; }
+function tf(label, unit, size){ return {kind:'text', label:label||'', unit:unit||'', size:size||''}; }
+function sec(title, items, opts){ return {title, items, sectionNA: (opts&&opts.na)||false}; }
+function tbl(id, title, sections, kind, extra){ return {id, title, sections:sections||[], kind:kind||'sections', extra:extra||null}; }
+
+function confirmationTable(id, standardLabel){
+  return tbl(id, 'Confirmation of conformity to ' + standardLabel, null, 'confirmation', {standardLabel});
+}
+
+let _uid = 0;
+function nextId(){ return 'f' + (_uid++); }
+
+// ===================== SHEET: BS 8486-9 (EN 81-73 Fire Recall) =====================
+const SHEET_9 = {
+  id:'bs8486-9', code:'BS 8486-9:2018', standard:'BS EN 81-73:2016',
+  name:'BS EN 81-73 — Emergency Recall', desc:'Fire recall behaviour for lifts — recall signals, designated landing behaviour, and documentation.',
+  tables:[
+    tbl('table1','Table 1 — General characteristics',[
+      sec('1.1 Input signals',[
+        it('a)','Is there a recall signal provided by automatic means (such as a fire alarm system)?',[yn()]),
+        it('b)','Confirm that if the recall device is manual, it meets the following conditions, in accordance with BS EN 81-73:2016, 5.1.4:',[yn()]),
+        it('1)','Bi-stable in operation.',[y()]),
+        it('2)','Provided with clear visual indication of the switch position.',[y()]),
+        it('3)','Marked for its purpose and, when accessible to all, having a sign of at least 50 mm and in accordance with BS EN ISO 7010, P020 without text.',[y()]),
+        it('4)','Located at the designated landing or in the building management centre.',[y()]),
+        it('5)','Protected from misuse and, when accessible to all, needing a special tool to reset.',[y()]),
+      ]),
+      sec('1.2 Stopped position',[
+        it('a)','Confirm that when stopped due to fault conditions, on inspection control or under emergency electrical control, the recall signal does not cause the lift to move, in accordance with BS EN 81-73:2016, 5.1.5.',[y()]),
+        it('b)','Confirm that when the recall signal is on, an audible signal sounds on the car and in machinery spaces immediately, and while the lift is under inspection operation, emergency electrical operation or any maintenance control, in accordance with BS EN 81-73:2016, 5.3.2c).',[y()]),
+        it('c)','Confirm that the sound level of the audible signal in b) is adjustable and set initially in accordance with BS EN 81-73:2016, 5.3.2c).',[y()]),
+      ]),
+      sec('1.3 Prohibition sign',[
+        it(null,'Confirm that a sign according to BS EN ISO 7010, P020, at least 50 mm, has been provided near the lift on all landings, in accordance with BS EN 81-73:2016, 5.1.6.',[y()],'The text "Do not use lift in the event of fire" may be added to the sign but this is not a normative requirement.'),
+      ]),
+    ]),
+    tbl('table2','Table 2 — Behaviour',[
+      sec('2.1 Behaviour',[
+        it('a)','Confirm that when a recall signal is received, the lift reacts as follows.',[]),
+        it('1)','All landing and car controls become inoperative and all existing registered calls are cancelled, in accordance with BS EN 81-73:2016, 5.3.2a).',[y()]),
+        it('2)','The door open and emergency alarm buttons remain operative, in accordance with BS EN 81-73:2016, 5.3.2b).',[y()]),
+        it('3)','If the lift has automatic power-operated doors: when the lift is parked at a landing, the doors close and an audible signal sounds until doors are closed; if the door dwell time exceeds 20 s, door protection devices are made inactive and the doors attempt to close with reduced power; and once the doors are closed, the lift returns to the designated floor, in accordance with BS EN 81-73:2016, 5.3.2d)1) and BS EN 81-20:2014, 5.3.6.2.2.1b)4).',[yn()]),
+        it('4)','If the lift has manually operated doors or non-automatic power-operated doors, it meets the following, in accordance with BS EN 81-73:2016, 5.3.2d)2): i) if parked at a landing with the doors open, it remains immobilized at the landing; ii) if the doors are closed, it returns to the designated landing.',[yn()]),
+        it('5)','If the lift is travelling away from the designated landing, it makes a normal stop without opening doors and then returns to the designated landing, in accordance with BS EN 81-73:2016, 5.3.2d)3).',[y()]),
+        it('6)','If the lift is travelling towards the designated landing, it continues without stopping until its arrival at the designated floor, in accordance with BS EN 81-73:2016, 5.3.2d)4).',[y()],'If already stopping at a level, the lift may stop without opening doors then continue to the designated landing.'),
+        it('b)','Confirm that when the interface connection is interrupted, the lift reacts as in a) above, in accordance with BS EN 81-73:2016, 5.2.',[y()]),
+        it('c)','Confirm that the automatic dispatch to the lowest landing, as defined in BS EN 81-20:2014, 5.12.1.10a), is inoperative, in accordance with BS EN 81-73:2016, 5.3.3.',[yn()]),
+        it('d)','Confirm that a breakdown of a lift in a group of interconnected lifts does not affect the return of other lifts in the group to the designated landing, in accordance with BS EN 81-73:2016, 5.3.4.',[yn()]),
+        it('e)','Confirm that where the lift has power-operated doors, on arrival at the designated landing, the doors open and the lift gives an audible and/or visual indication, and the lift then follows either 1) or 2) below, in accordance with BS EN 81-73:2016, 5.3.5.',[yn()]),
+        it('1)','At the latest when the actual door dwell time exceeds 20 s, the car and landing doors close and the lift is removed from service with the door open and emergency alarm buttons operative. Any landing call button at the designated landing opens the doors.',[yn()]),
+        it('2)','Where a safe area is provided in front of the lift landing doors at the designated landing(s), the lift parks there with car and landing doors open and the lift is removed from service.',[yn()]),
+        it('f)','Confirm that where the lift has manually operated doors, on arrival at the designated landing, the lift is removed from service with unlocked doors and audible and/or visual indication, in accordance with BS EN 81-73:2016, 5.3.6.',[yn()]),
+        it('g)','Confirm that the lift automatically resets to normal operation when signal(s) from the recall means are reset, in accordance with BS EN 81-73:2016, 5.3.7.',[y()]),
+        it('h)','Confirm that where multiple designated landings are specified, the additional electrical signal(s) recalls the lift to alternative landing(s) with operation as for the primary designated landing, in accordance with BS EN 81-73:2016, 5.1.2.',[yn()]),
+      ]),
+    ]),
+    tbl('table3','Table 3 — Documentation',[
+      sec('3.1 Documentation',[
+        it(null,'Confirm that documentation has been provided in the user manual describing the behaviour of the lift in the event of fire, and the need to maintain and to periodically test that the fire alarm system is in working order, in accordance with BS EN 81-73:2016, Clause 7.',[y()]),
+      ]),
+    ]),
+    confirmationTable('table4','BS EN 81-73'),
+  ]
+};
+// ===================== SHEET: BS 8486-5 (EN 81-28 Alarm) =====================
+const SHEET_5 = {
+  id:'bs8486-5', code:'BS 8486-5:2019', standard:'BS EN 81-28:2018',
+  name:'BS EN 81-28 — Lift Alarm Systems', desc:'Remote alarm — initiation, acknowledgement, filtering, communication and technical characteristics.',
+  tables:[
+    tbl('table1','Table 1 — Lift alarm system',[
+      sec('1.1 Alarm initiation and acknowledgement',[
+        it('a)','Confirm that the following criteria are met, in accordance with BS EN 81-28:2018, 4.1.6, when the car is at the landing with its doors open and the alarm initiation device in the car is pressed for a time longer than 30 s:',[]),
+        it('1)','An alarm is emitted.',[yn()]),
+        it('2)','The alarm is answered/acknowledged by the rescue service.',[yn()]),
+        it('b)','Confirm that the alarm system is able to accept communication from the rescue service until the end of the alarm has occurred, in accordance with BS EN 81-28:2018, 4.1.2.',[yn()]),
+        it('c)','Confirm that the level of the audible signal is adjustable to suit the site conditions, in accordance with BS EN 81-28:2018, 4.1.5b).',[yn()]),
+      ]),
+      sec('1.2 Information in the lift car and end of alarm',[
+        it('a)','Confirm that when an alarm has been validated as a true alarm, the yellow pictogram illuminates and an audible signal sounds, in accordance with BS EN 81-28:2018, 4.1.5a) and 4.1.5b).',[yn()],'BS EN 81-28:2018, Figure 1, reproduced in Annex A of this part of BS 8486, clarifies the operation of the visible and audible signals.'),
+        it('b)','Confirm that during voice communication, the green pictogram illuminates, in accordance with BS EN 81-28:2018, 4.1.5c).',[yn()]),
+        it('c)','Confirm that when the end of alarm is initiated, the yellow pictogram is turned off, in accordance with BS EN 81-28:2018, 4.1.5a).',[yn()]),
+      ]),
+      sec('1.3 Alarm filtering',[
+        it(null,'Confirm that the following criteria are met, in accordance with BS EN 81-28:2018, 4.1.6.',[]),
+        it('a)','An alarm is not initiated when the car is in an unlocking zone and the car and landing doors are fully open.',[y()]),
+        it('b)','An alarm is not initiated when the car is running.',[y()]),
+        it('c)','Alarms initiated during maintenance and/or repair are not discarded.',[y()]),
+        it('d)','There are means for a competent and authorized person to deactivate and reactivate filtering of alarms.',[y()]),
+      ]),
+      sec('1.4 Alarm equipment identification',[
+        it(null,'Confirm that the alarm equipment transmits full alarm and location information to the rescue service and that the installation is identifiable by the rescue service, in accordance with BS EN 81-28:2018, 4.1.7.',[y()]),
+      ]),
+      sec('1.5 Communication',[
+        it(null,'When the alarm initiation device in the car is pressed with the car and landing doors not fully open for a time longer than the filtering time defined by BS EN 81-28:2018, 4.1.8, confirm that:',[y()]),
+        it('a)','After the alarm initiation device, no further action from the trapped users is necessary.',[y()]),
+        it('b)','The voice communication equipment can be adjusted to suit site conditions.',[y()]),
+        it('c)','The user can always, during an alarm, re-initiate connection to the rescue service if this is necessary.',[y()]),
+      ]),
+      sec('1.6 Technical characteristics',[
+        it('a)','Confirm that, when the main power supply is disconnected or a failure is simulated, the alarm operates as in 1.1, in accordance with BS EN 81-28:2018, 4.1.4.',[y()]),
+        it('b)','Confirm that, when the emergency electrical power supply is disconnected or a failure is simulated, the failure of the emergency electrical power supply is indicated at the installation, in accordance with BS EN 81-28:2018, 4.1.4.',[y()]),
+        it('c)','Confirm that the alarm equipment can emit information to alternative reception equipment, in accordance with BS EN 81-28:2018, 4.2.1.',[y()]),
+        it('d)','Confirm that the alarm equipment can make a test call using the same connection means as used for an alarm, in the selected time frame, in accordance with BS EN 81-28:2018, 4.2.1 (i.e. at least every 3 days).',[y()],'This test may be simulated by reducing the periodicity.'),
+        it('e)','Confirm that the failure of a test call is shown, in accordance with BS EN 81-28:2018, 4.2.1 (flashing of green and yellow symbols alternatively).',[y()]),
+        it('f)','Confirm that any electrical interface between the alarm system and components of safety circuits of the lift is in accordance with BS EN 81-28, 4.2.2, as required by BS EN 81-20:2014, 5.10.3.2 and 5.11.2.1.2.',[y()]),
+        it('g)','Confirm that alarm initiation device(s) are installed at places where there is a risk of entrapment e.g. pit, car top, in accordance with BS EN 81-28:2018, 4.2.3 (see BS EN 81-20:2014, 5.2.1.6).',[y()]),
+        it('h)','Confirm that all alarm initiation device(s) operate correctly.',[y()]),
+        it('i)','Confirm that the alarm equipment is not accessible to passenger(s), in accordance with BS EN 81-28:2018, 4.2.4.',[y()]),
+        it('j)','Confirm that access to the parameters of the alarm system is protected, in accordance with BS EN 81-28:2018, 4.2.5.',[y()]),
+      ]),
+    ]),
+    tbl('table2','Table 2 — Documentation',[
+      sec('2.1 Information',[
+        it(null,'Confirm that all information has been provided in accordance with BS EN 81-28:2018, 5.1 and 5.2.',[y()]),
+      ]),
+    ]),
+    confirmationTable('table3','BS EN 81-28'),
+  ]
+};
+// ===================== SHEET: BS 8486-6 (EN 81-70 Accessibility) =====================
+const SHEET_6 = {
+  id:'bs8486-6', code:'BS 8486-6:2019', standard:'BS EN 81-70:2018',
+  name:'BS EN 81-70 — Accessibility', desc:'Lift features for accessibility — car access, control devices, key pads, and car/landing signals.',
+  tables:[
+    tbl('table1','Table 1 — Access to lift car',[
+      sec('1.1 Access',[
+        it('a)','Confirm that the door providing access to the lift car is a minimum of 800 mm wide for type 1 cars, 900 mm for type 2, 3, and 4 cars and 1100 mm for type 5 cars, in accordance with BS EN 81-70:2018, 5.2.1.',[y()]),
+        it('b)','Confirm that all eligible floors to the lift are clear of any obstacles preventing free access, in accordance with BS EN 81-70:2018, 0.3.',[y()]),
+        it('c)','Confirm that the door dwell time is between 2 s and 20 s, in accordance with BS EN 81-70:2018, 5.2.2.',[y()]),
+        it('d)','Confirm that any decorative finish on the car walls is less than 15 mm, in accordance with BS EN 81-70:2018, 5.3.1.',[y()]),
+        it('e)','Confirm that the lift car dimensions are in accordance with BS EN 81-70:2018, 5.3.1 (see BS EN 81-70:2018, Table 3 for dimensions). (See also BS EN 81-70:2018, 0.4.)',[y()]),
+        it('f)','Confirm that a handrail is fitted to the side wall of the lift car where the car operating panel is located and has dimensions of cross-section 30 mm × 45 mm and top edge (900 ±25) mm from the car floor, and that the distance between the wall and the gripping part of the handrail is at least 35 mm, in accordance with BS EN 81-70:2018, 5.3.2.1.',[y()],'For car types 1, 2 and 3, the handrail may be installed on the opposite side wall if the handrail would restrict the clear opening (see BS EN 81-70:2018, 5.3.2.1).'),
+        it('g)','For car types 4 and 5, confirm that a second handrail has been installed on the opposite side wall or rear wall, in accordance with BS EN 81-70:2018, 5.3.2.1.',[yn()]),
+        it('h)','Confirm that (where required by negotiation) a tip-up seat is provided at a height of (500 ±25) mm from the lift car floor, with a seat depth of 300 mm to 400 mm, a width of 400 mm to 500 mm, and capable of supporting a load of at least 120 kg, in accordance with BS EN 81-70:2018, 5.3.2.2.',[yn()]),
+        it('i)','Confirm that a device (e.g. a mirror) is provided for type 1, type 2 or type 3 lifts in accordance with BS EN 81-70:2018, 5.3.2.3, enabling passengers to observe obstacles behind them when moving backwards out of the car.',[yn()]),
+      ]),
+    ]),
+    tbl('table2','Table 2 — Control devices and key pads (general)',[
+      sec('2.1 Control devices',[
+        it('a)','Confirm that the active part of the control buttons has a minimum area of 490 mm², in accordance with BS EN 81-70:2018, Table 4a).',[y()]),
+        it('b)','Confirm that the minimum dimension of the active part of buttons is an inscribed circle of 20 mm, in accordance with BS EN 81-70:2018, Table 4b).',[y()]),
+        it('c)','Confirm that the active parts of buttons are visually and by touch different from the face plate and surrounds, in accordance with BS EN 81-70:2018, Table 4c).',[y()]),
+        it('d)','Confirm that the car control devices face plate has a luminance contrast (light reflectance value) to its surrounds when there are fewer than five buttons, in accordance with BS EN 81-70:2018, Table 4d).',[yn()]),
+        it('e)','Confirm that the landing face plates not mounted in the door frame has a luminance contrast (light reflectance value) to its surrounds, in accordance with BS EN 81-70:2018, Table 4d).',[yn()]),
+        it('f)','Confirm that the force required to operate a button is between 2.5 N and 5 N, in accordance with BS EN 81-70:2018, Table 4e).',[y()]),
+        it('g)','Confirm that there is a mechanical feedback to confirm that a call button has been pushed, in accordance with BS EN 81-70:2018, Table 4f).',[y()]),
+        it('h)','Confirm that there is visible and audible signal adjustable between 35 dB(A) and at least 65 dB(A) registration feedback, and an audible signal on all subsequent operations, in accordance with BS EN 81-70:2018, 5.1.3.',[y()]),
+        it('i)','Confirm that the exit floor button on the car operating panel protrudes by more than (5 ±1) mm beyond the other buttons, in accordance with BS EN 81-70:2018, Table 4h).',[y()]),
+        it('j)','Confirm that symbols for car buttons (and when provided on the landing buttons) are on the active part or within 10 mm to 15 mm to the left of the button, in accordance with BS EN 81-70:2018, Table 4i).',[y()]),
+        it('k)','Confirm that symbols for car buttons (and when provided on the landing buttons) are in contrast to the background and are 15 mm to 40 mm high, in accordance with BS EN 81-70:2018, Table 4j).',[y()]),
+        it('l)','Confirm that symbols are in relief by a minimum of 0.8 mm, in accordance with BS EN 81-70:2018, Table 4k).',[y()]),
+        it('m)','Confirm that active parts of buttons are a minimum of 10 mm apart, in accordance with BS EN 81-70:2018, Table 4l).',[y()]),
+        it('n)','Confirm that the distance between groups of buttons (e.g. between alarm/door buttons and call buttons) is a minimum of twice the distance between the active parts of the buttons, in accordance with BS EN 81-70:2018, Table 4m).',[y()],'This is not applicable to landing buttons.'),
+        it('o)','Confirm that minimum height from floor to centreline of the lowest call button and alarm button is 850 mm, in accordance with BS EN 81-70:2018, Table 5a).',[y()],'Door close button and additional control devices may be located outside this height.'),
+        it('p)','Confirm that height to centreline of the highest button is not greater than 1100 mm for the landing, and not greater than 1200 mm (preferably 1100 mm) for the car, in accordance with BS EN 81-70:2018, Table 5b).',[y()]),
+        it('q)','Confirm that the arrangement of landing buttons is vertical, in accordance with BS EN 81-70:2018, Table 5c).',[y()]),
+        it('r)','Confirm that the arrangement of car buttons meets the following criteria, in accordance with BS EN 81-70:2018, 5.4.2.3.1.',[]),
+        it('1)','Floor selection buttons are placed above the alarm and door open/close buttons.',[y()]),
+        it('2)','For a single horizontal row, floor designations are from left to right.',[yn()]),
+        it('3)','For a single vertical row, floor designations are from bottom to top.',[yn()]),
+        it('4)','For multiple vertical rows, floor designations are from left to right and then from bottom to top.',[yn()]),
+        it('s)','Confirm that the centreline of any landing buttons is more than 500 mm from any corner of adjacent walls and the depth of any recess where the button might be located is limited to 250 mm, in accordance with BS EN 81-70:2018, Table 5d).',[y()]),
+        it('t)','Confirm that the centreline of any car buttons is more than 400 mm from any corner of adjacent walls, in accordance with BS EN 81-70:2018, Table 5d).',[y()]),
+      ]),
+      sec('2.2 Keypads',[
+        it('a)','Confirm that the distance between buttons is 5 mm to 15 mm, in accordance with BS EN 81-70:2018, 5.4.3.1.1c).',[y()]),
+        it('b)','Confirm that buttons have perceivable movement and audible feedback between 35 dB(A) and 65 dB(A), and a visible signal, to indicate registration, in accordance with BS EN 81-70:2018, 5.1.3.',[y()]),
+        it('c)','Confirm that the audible signal is repeated each time a button is pressed, in accordance with BS EN 81-70:2018, Table 4g).',[y()]),
+        it('d)','Confirm that where floor numbers are provided on the active part of the buttons, they are between 15 mm and 40 mm high and are contrasted to the background, in accordance with BS EN 81-70:2018, Table 4j).',[y()]),
+        it('e)','Confirm that the number 5 has a single tactile dot, in accordance with BS EN 81-70:2018, 5.4.3.1.1f).',[y()]),
+        it('f)','Confirm that numbers and symbols are on the active part of the button, in accordance with BS EN 81-70:2018, 5.4.3.1.1d).',[y()]),
+        it('g)','Confirm that keypads in the car have buttons clearly distinguished from other buttons in the car, and that the exit floor button is green and protrudes (5 ±1) mm above other buttons, in accordance with BS EN 81-70:2018, Table 4h).',[y()],'The exit floor button may be marked with a tactile star.'),
+      ],{na:true}),
+    ]),
+    tbl('table3','Table 3 — Control devices and signals (car and landing)',[
+      sec('3.1 Landing control devices',[
+        it('a)','Confirm that where accessibility buttons are provided, they are marked with the international symbol for provision for disabled people (BS ISO 4190-5:2006, Table C.1, No 10), in accordance with BS EN 81-70:2018, 0.4, 5.4.2.2.3 and 5.4.3.1.2.',[yn()]),
+        it('b)','For a single lift, confirm that the control device is adjacent to the landing doors, in accordance with BS EN 81-70:2018, 5.4.2.2.4.',[yn()]),
+        it('c)','For two or more interconnected lifts with common landing calls, confirm there is at least one set of control devices for each wall located between the two landing doors, in accordance with BS EN 81-70:2018, 5.4.2.2.4.',[yn()]),
+      ]),
+      sec('3.2 Car control devices',[
+        it('a)','Confirm that: 1) buttons are identified by symbols (e.g. numbers, characters or pictograms) consistent with the building floor marking, name or description (preferably −2, −1, 0, 1, 2…, etc.); 2) the alarm button is yellow with bell shape symbol; 3) the door re-open button is identified by a <|> symbol; and 4) the door close button is identified by a >|< symbol, in accordance with BS EN 81-70:2018, 5.4.2.3.2.',[y()]),
+        it('b)','Confirm that when entering the car from the main entrance side, the car operating panel meets the following location criteria, in accordance with BS EN 81-70:2018, 5.4.2.3.5: 1) on the right-hand side for centre opening doors; 2) on the closing side for side opening doors; 3) on both side walls when the car width exceeds 1600 mm; 4) on each car wall without a door for adjacent doors.',[y()]),
+        it('c)','Confirm that in the case of lifts with a destination control system, if the user has selected "temporary activation" using the accessibility button when provided, the features operate correctly, in accordance with BS EN 81-70:2018, 5.4.3.1.2 and 0.4.',[yn()]),
+      ]),
+      sec('3.3 Landing signals',[
+        it('a)','Confirm that an audible signal is made when doors start opening, in accordance with BS EN 81-70, 5.4.2.4.3.',[yn()],'If door operation exceeds 45 dB(A) this might not be necessary.'),
+        it('b)','Confirm for collective control that the direction indicators are in accordance with BS EN 81-70:2018, 5.4.2.4.1 and 5.4.2.4.2, as follows: 1) the direction of travel is indicated by illuminated indicator arrows, 40 mm high, positioned above or near the doors 1.8 m to 2.5 m from floor level; 2) the indicator arrows have an angle of view of 140° in the horizontal plane and 70° from the horizontal in the vertical plane; 3) on illumination of the arrow in 1) an audible signal is made to indicate the next direction of travel; one sound for up and two for down.',[yn()],'For a single lift if similar signals in the car are visible and audible from landing then no landing devices are necessary.'),
+      ]),
+      sec('3.4 Destination control system (where fitted)',[
+        it('a)','Confirm that the following criteria are met.',[]),
+        it('1)','Confirmation of the selected floor and allocated lift is confirmed by a visible signal, and the visible signal is near the input device for the destination call, in accordance with BS EN 81-70:2018, 5.4.3.3a).',[y()]),
+        it('2)','Each lift is identified by 40 mm high letters, contrasted to their surround, above each landing door, in accordance with BS EN 81-70:2018, 5.4.3.3c).',[y()]),
+        it('3)','The selected floor, allocated lift and its location is confirmed by a voice announcement activated by the accessibility button, in accordance with BS EN 81-70:2018, 5.4.3.3b).',[y()]),
+        it('4)','The allocated lift is identified to the user with an audible signal or voice announcement when it is available for the passenger, in accordance with BS EN 81-70:2018, 5.4.3.3d).',[y()]),
+        it('b)','Confirm that audible signals are adjustable between 35 dB(A) and at least 65 dB(A) and to suit site conditions, in accordance with BS EN 81-70:2018, 5.1.3.',[y()]),
+      ],{na:true}),
+      sec('3.5 Car signals',[
+        it('a)','Confirm that there is a position signal in the car operating panel or above it at a height between 1.6 m and 1.8 m above floor level, and that floor numbers are between 30 mm and 60 mm high, in accordance with BS EN 81-70:2018, 5.4.2.5.1.',[y()]),
+        it('b)','Confirm that when the car stops at floor level, a voice announces the floor in one of the official local languages, in accordance with BS EN 81-70:2018, 5.4.2.5.2.',[y()]),
+        it('c)','Confirm that audible signals are adjustable between 35 dB(A) and at least 65 dB(A) to suit site conditions, in accordance with BS EN 81-70:2018, 5.1.3.',[y()]),
+        it('d)','Confirm that the emergency alarm device is in accordance with BS EN 81-70:2018, 5.4.2.5.3.',[y()],'See also BS EN 81-28:2018, 4.1.5.'),
+      ]),
+    ]),
+    confirmationTable('table4','BS EN 81-70'),
+  ]
+};
+// ===================== SHEET: BS 8486-3 (EN 81-20 Traction/Hydraulic) =====================
+const SHEET_3 = {
+  id:'bs8486-3', code:'BS 8486-3:2017', standard:'BS EN 81-20:2014',
+  name:'BS EN 81-20 — Traction & Hydraulic Lifts', desc:'The full installation test — basic characteristics, safety components, machinery spaces, well, car, suspension, safety gear, speeds, wiring and documentation.',
+  tables:[
+    tbl('table1','Table 1 — Basic characteristics',null,'basicinfo'),
+    tbl('table2','Table 2 — Safety components',[
+      sec('2.1 Landing door locks',[
+        it('a)','Confirm that the correct door locks are fitted.',[tf('Specified')]),
+        it('b)','Confirm that all door locks are CE marked.',[y()]),
+      ]),
+      sec('2.2 Car safety gear',[
+        it('a)','Confirm that the correct safety gear is installed.',[tf('Specified')]),
+        it('b)','Confirm that the safety gear is CE marked.',[y()]),
+      ],{na:true}),
+      sec('2.3 Counterweight/balancing weight safety gear',[
+        it('a)','Confirm that the correct safety gear is installed.',[tf('Specified')]),
+        it('b)','Confirm that the safety gear is CE marked.',[y()]),
+      ],{na:true}),
+      sec('2.4 Car overspeed governor',[
+        it('a)','Confirm that the correct governor is installed and that the tripping speed is correct.',[tf('Specified')]),
+        it('b)','Confirm that the governor is CE marked.',[y()]),
+      ],{na:true}),
+      sec('2.5 Counterweight/balancing weight overspeed governor',[
+        it('a)','Confirm that the correct governor is installed and that the tripping speed is correct.',[tf('Specified')]),
+        it('b)','Confirm that the governor is CE marked.',[y()]),
+      ],{na:true}),
+      sec('2.6 Ascending car overspeed protection',[
+        it('a)','Confirm that the correct ascending car overspeed protection is provided in accordance with BS EN 81-20:2014, 5.6.6.',[tf('Specified')]),
+        it('b)','Confirm that the protective device is CE marked.',[y()]),
+      ],{na:true}),
+      sec('2.7 Unintended car movement protection (UCMP)',[
+        it('a)','Is a means provided to detect and stop unintended car movement in accordance with BS EN 81-20:2014, 5.6.7?',[tf('Specified')]),
+        it('b)','Confirm that the protective device is CE marked.',[y()],'This mark may be on any of the UCMP system components. The method of verification and test should be defined within the certification.'),
+      ],{na:true}),
+      sec('2.8 Car buffers',[
+        it(null,'Do the car buffers conform to those specified?',[tf('Type'),tf('Number'),y()]),
+        it(null,'Confirm that all buffers (with the exception of springs) are CE marked.',[yn()]),
+      ]),
+      sec('2.9 Counterweight buffers',[
+        it(null,'Do the counterweight buffers conform to those specified?',[tf('Type'),tf('Number'),yn()]),
+        it(null,'Confirm that all buffers (with the exception of springs) are CE marked.',[yn()]),
+      ]),
+      sec('2.10 Pipe rupture valve and restrictor',[
+        it('a)','Confirm the following:',[]),
+        it('1)','Where a pipe rupture valve is installed it is in accordance with BS EN 81-20:2014, 5.6.3.',[tf('Specified'),yn()]),
+        it('2)','Where a restrictor is installed it is in accordance with BS EN 81-20:2014, 5.6.4.',[tf('Specified'),yn()]),
+        it('b)','Confirm that the device is CE marked.',[y()]),
+      ],{na:true}),
+      sec('2.11 Safety circuits containing electronic components (PESSRAL)',[
+        it('a)','Confirm that all tests specified by the manufacturer have been carried out.',[y()]),
+        it('b)','Confirm that safety circuits containing electronic components are CE marked in accordance with BS EN 81-20:2014, 5.11.2.3.4 and 5.11.2.3.5.',[y()],'Due to the varied nature of such equipment, the manufacturers of these systems should provide full details of the means by which it can be tested. Since on site testing might not be practical or possible, this may be verification of design as certified by the Notified Body responsible for quality assurance under the Lifts Regulations 2016.'),
+      ],{na:true}),
+    ]),
+  ]
+};
+SHEET_3.tables.push(
+  tbl('table3a','Table 3A — Machinery spaces — General',[
+    sec('3A.1 Main switch',[
+      it('a)','Has the machinery space been provided with a mains switch in accordance with BS EN 81-20:2014, 5.10.5, and at the specified protection rating?',[tf('Specified (rating)'),y()]),
+      it('b)','Confirm that the main switch is lockable in the OFF position in accordance with BS EN 81-20:2014, 5.10.5.1.',[y()]),
+      it('c)','Confirm that the main switch control mechanism is easily identifiable and directly accessible in accordance with BS EN 81-20:2014, 5.10.5.2.',[y()]),
+    ]),
+    sec('3A.2 Access',[
+      it('a)','Confirm that there is safe access in accordance with BS EN 81-20:2014, 5.2.2.4, Annex F (pit) and 5.2.2.5 (machinery spaces/pulley rooms).',[y()]),
+      it('b)','If access to the lift for maintenance and rescue is via private premises, are relevant instructions provided detailing access arrangements in accordance with BS EN 81-20:2014, 5.2.2.3?',[yn()]),
+    ]),
+    sec('3A.3 Safety signs',[
+      it('a)','Are notices and signs in place in accordance with BS EN 81-20:2014, 5.1.2, 5.2.1.1.2, 5.2.4, 5.2.6.2 and 5.9.2.3.5?',[y()],'It might be necessary to label parts, access signs, mains and light switches, emergency operations.'),
+      it('b)','Where protection is not possible for smooth rotating parts, are they painted yellow, at least in part, in accordance with BS EN 81-20:2014, 5.9.1.2?',[yn()]),
+    ]),
+    sec('3A.4 Machine/power unit type',[
+      it(null,'Confirm that the correct traction machine or hydraulic power unit is fitted.',[tf('Specified'),y()]),
+    ]),
+    sec('3A.5 Controller type',[
+      it(null,'Confirm that the correct controller/drive type is fitted.',[tf('Specified'),y()]),
+    ]),
+    sec('3A.6 Oil cooler',[
+      it(null,'Confirm that the correct hydraulic oil cooler is fitted.',[tf('Specified'),y()]),
+    ],{na:true}),
+    sec('3A.7 Devices for emergency and test operation',[
+      it('a)','Where the machinery working space is in the well, has a suitably protected device been provided outside the well, for emergency and test operation in accordance with BS EN 81-20:2014, 5.2.6.6.1?',[yn()]),
+      it('b)','Does the panel contain an emergency operation device and the ability to view the moving lift in accordance with BS EN 81-20:2014, 5.2.6.6.2?',[yn()]),
+      it('c)','Has permanently installed lighting been provided to give 200 lux at the device in accordance with BS EN 81-20:2014, 5.2.6.6.3?',[tf('','lux'),y()]),
+      it('d)','Are clear working spaces available in front of the device in accordance with BS EN 81-20:2014, 5.2.6.6.4 and 5.2.6.3.2.1?',[yn()]),
+      it('e)','Does the emergency operation system(s) function correctly in accordance with BS EN 81-20:2014, 5.9.2.3 (traction) or 5.9.3.9 (hydraulic)?',[y()]),
+      it('f)','Are the instructions specified in BS EN 81-20:2014, 5.2.6.2.3 displayed?',[y()]),
+    ]),
+    sec('3A.8 Communication',[
+      it('a)','Where the lift travel exceeds 30 m or direct communication with the inside of the car is not possible, confirm that a communication device is in place and working in accordance with BS EN 81-20:2014, 5.12.3.2.',[yn()]),
+      it('b)','Does the alarm device in accordance with BS EN 81-20:2014, 5.2.1.6 operate correctly for car top, pit and machinery spaces inside the well if no means of escape are provided?',[yn()]),
+    ]),
+  ]),
+  tbl('table3b','Table 3B — Machinery spaces — Machinery in a machine room',[
+    sec('3B.1 Machinery in a machine room',[
+      it('a)','Confirm that there is no equipment installed in the machine room which is not associated with the safe operation of the lift in accordance with BS EN 81-20:2014, 5.2.1.2.1.',[y()]),
+      it('b)','Are the dimensions for safe working in accordance with BS EN 81-20:2014, 5.2.6.3.2.1?',[y()]),
+      it('c)','Confirm that all doors and trap doors associated with the machine room are in accordance with BS EN 81-20:2014, 5.2.3.2, 5.2.3.3a), b) and c).',[y()]),
+      it('d)','Confirm that all doors and trap doors associated with the machine room are in accordance with BS EN 81-20:2014, 5.2.3.3d), e), f) and 5.2.3.4.',[y()]),
+      it('e)','Have all openings into the well from the machine room been provided with means to prevent objects falling, in accordance with BS EN 81-20:2014, 5.2.6.3.3?',[y()]),
+      it('f)','Is the machine room ventilated in accordance with BS EN 81-20:2014, 5.2.1.3 and E.3.3?',[y()],'Further investigation may be undertaken if a visual examination suggests non-compliance.'),
+      it('g)','Has lighting been provided in accordance with BS EN 81-20:2014, 5.2.1.4.2, 5.2.1.5.2a) and 5.10.7?',[tf('At working areas','lux'),y()]),
+      it(null,'',[tf('Between working areas','lux'),y()]),
+      it('h)','Has at least one socket outlet been provided in accordance with BS EN 81-20:2014, 5.2.1.5.2b) and 5.10.7?',[y()]),
+      it('i)','Have lifting points installed in the machine room been marked with their safe working load in accordance with BS EN 81-20:2014, 5.2.1.7?',[y()]),
+      it('j)','Is the machine room provided with a stopping device in accordance with BS EN 81-20:2014, 5.2.1.5.2c)?',[y()]),
+    ]),
+  ]),
+  tbl('table3c','Table 3C — Machinery spaces — Machinery in the well',[
+    sec('3C.1 Working areas inside the well',[
+      it(null,'Are the dimensions for safe working in accordance with BS EN 81-20:2014, 5.2.6.4.2 and 5.2.6.4.1.2?',[y()]),
+    ],{na:true}),
+    sec('3C.2 Working areas in the car or on the car roof',[
+      it('a)','Where there is a risk of uncontrolled movement whilst maintenance/inspection is being carried out from inside the car or on its roof, is a mechanical device available to prevent such movement, in accordance with BS EN 81-20:2014, 5.2.6.4.3.1a)?',[yn()]),
+      it('b)','When the mechanical device is used, are sufficient clearances available to leave the car safely, in accordance with BS EN 81-20:2014, 5.2.6.4.3.1c)?',[yn()]),
+      it('c)','If emergency doors, including their electrical safety contacts, are located in the walls of the car, do they conform to BS EN 81-20:2014, 5.2.6.4.3.3?',[yn()]),
+      it('d)','Where maintenance is carried out from inside the car, through the door, with the car able to move, is an inspection control device provided in accordance with BS EN 81-20:2014, 5.2.6.4.3.4?',[yn()]),
+    ],{na:true}),
+    sec('3C.3 Working areas in the pit',[
+      it('a)','Where machinery is installed in the pit and there is a risk of uncontrolled movement whilst maintenance/inspection is being carried out with the car able to move, is a mechanical device available to create working space 2 m in height in accordance with BS EN 81-20:2014, 5.2.6.4.4.1?',[yn()]),
+      it('b)','When the mechanical device is used, confirm that a vertical gap of 0.5 m is available to leave the pit safely, in accordance with BS EN 81-20:2014, 5.2.6.4.4.2.',[yn()]),
+    ],{na:true}),
+    sec('3C.4 Working areas on a platform',[
+      it('a)','Is the working platform permanently installed and retractable if it is in the travel path of the car or counterweight in accordance with BS EN 81-20:2014, 5.2.6.4.5.1?',[yn()]),
+      it('b)','Where the platform is in the travel path but movement of the car is unnecessary for maintenance and inspection, is an interlocked mechanical device available to prevent movement of the car in accordance with BS EN 81-20:2014, 5.2.6.4.5.2a)?',[yn()]),
+      it('c)','Where the platform is in the travel path and movement of the car is necessary for maintenance and inspection, is an interlocked mechanical device available to stop the car or counterweight from travelling closer than 2 m towards the platform, in accordance with BS EN 81-20:2014, 5.2.6.4.5.2b)?',[yn()]),
+      it('d)','If the platform is retractable, is it fitted with an electrical safety device in accordance with BS EN 81-20:2014, 5.2.6.4.5.4a)?',[yn()]),
+      it('e)','If retractable, is the platform able to be placed into position from the pit or from a position outside the well in accordance with BS EN 81-20:2014, 5.2.6.4.5.4b)?',[yn()]),
+      it('f)','Where access to the platform is not through a landing door, is the opening of the inspection door impossible when the platform is not in place, or has a means to prevent falls through the open door been provided in accordance with BS EN 81-20:2014, 5.2.6.4.5.4c)?',[yn()]),
+      it('g)','Has the device in c) above been provided with buffers and electrical safety contacts and confirmed to operate in accordance with BS EN 81-20:2014, 5.2.6.4.5.5?',[yn()]),
+      it('h)','Where it is necessary to move the car from the platform, is an inspection control device provided in accordance with BS EN 81-20:2014, 5.2.6.4.5.6?',[yn()]),
+      it('i)','Confirm that the maximum permissible load is indicated in accordance with BS EN 81-20:2014, 5.2.6.4.5.8.',[y()]),
+    ],{na:true}),
+    sec('3C.5 Working areas outside the well',[
+      it('a)','Where working spaces and machinery inside the well are accessed from outside the well, are the dimensions, construction and operation of inspection doors, including their electrical safety contacts, in accordance with BS EN 81-20:2014, 5.2.6.4.6?',[yn()]),
+      it('b)','Are the machinery spaces ventilated in accordance with BS EN 81-20:2014, 5.2.1.3 and E.3?',[yn()],'Only where visual examination suggests non-compliance should further investigation be undertaken.'),
+      it('c)','Has lighting been provided in accordance with BS EN 81-20:2014, 5.2.1.4.2, 5.2.1.5.2a) and 5.10.7?',[tf('At working areas','lux'),y()]),
+      it(null,'',[tf('Between working areas','lux'),y()]),
+      it('d)','Has at least one socket outlet been provided in accordance with BS EN 81-20:2014, 5.2.1.5.2b) and 5.10.7?',[y()]),
+      it('e)','Have lifting points installed in the machinery spaces been marked with their safe working load in accordance with BS EN 81-20:2014, 5.2.1.7?',[yn()]),
+    ],{na:true}),
+  ]),
+  tbl('table3d','Table 3D — Machinery spaces — Machinery outside the well',[
+    sec('3D.1 Machinery outside the well',[
+      it('a)','Confirm that all machinery is located in a dedicated cabinet, not containing services which do not belong to the lift, in accordance with BS EN 81-20:2014, 5.2.6.5.1.1.',[y()]),
+      it('b)','Are the control cabinet walls, floor, roof and doors imperforate, except for the permissible openings, in accordance with BS EN 81-20:2014, 5.2.6.5.1.2?',[y()]),
+      it('c)','Are the doors of the control cabinet of sufficient size to allow work to be carried out safely, opening outwards, and provided with a key-operated lock capable of being closed without the key, in accordance with BS EN 81-20:2014, 5.2.6.5.1.3?',[y()]),
+      it('d)','Confirm that all working areas in front of the cabinet are the correct size in accordance with BS EN 81-20:2014, 5.2.6.5.2.',[y()]),
+      it('e)','Confirm that all control cabinets are suitably ventilated to protect against dust, harmful fumes and humidity in accordance with BS EN 81-20:2014, 5.2.1.3.',[y()]),
+      it('f)','Is the cabinet provided with lighting to 200 lux controlled by a switch inside the cabinet in accordance with BS EN 81-20:2014, 5.2.6.6.3?',[tf('At working areas','lux'),y()]),
+      it('g)','Is the cabinet provided with at least one electrical socket outlet in accordance with BS EN 81-20:2014, 5.10.7?',[y()]),
+    ],{na:true}),
+  ]),
+  tbl('table3e','Table 3E — Machinery spaces — Pulley spaces',[
+    sec('3E.1 Pulley rooms',[
+      it('a)','Are the dimensions of the pulley room in accordance with BS EN 81-20:2014, 5.2.6.7.1?',[y()]),
+      it('b)','Confirm that all doors and trap doors associated with the pulley room are in accordance with BS EN 81-20:2014, 5.2.3.2 and 5.2.3.3a), b) and c).',[y()]),
+      it('c)','Confirm that all doors and trap doors associated with the pulley room are in accordance with BS EN 81-20:2014, 5.2.3.3d), e) and f) and 5.2.3.4.',[y()]),
+      it('d)','Confirm that all other openings between the pulley room and the well are provided with means to prevent objects falling, in accordance with BS EN 81-20:2014, 5.2.6.7.2.',[y()]),
+      it('e)','Confirm that all pulley rooms are provided with a stopping device in accordance with BS EN 81-20:2014, 5.2.1.5.2c).',[y()]),
+      it('f)','Has lighting been provided in the pulley room in accordance with BS EN 81-20:2014, 5.2.1.4.2 and 5.2.1.5.2a)?',[tf('At working areas','lux'),y()]),
+      it(null,'',[tf('Between working areas','lux'),y()]),
+      it('g)','Has at least one socket outlet been provided in accordance with BS EN 81-20:2014, 5.10.7?',[y()]),
+    ],{na:true}),
+    sec('3E.2 Pulleys in the well',[
+      it(null,'If pulleys are located in the well, are they provided with means to prevent them from falling in the event of mechanical failure, in accordance with BS EN 81-20:2014, 5.5.8a)?',[y()]),
+      it(null,'If pulleys are located in the well, are they provided with the correct clearances in accordance with BS EN 81-20:2014, 5.2.5.7?',[y()]),
+    ],{na:true}),
+  ])
+);
+SHEET_3.tables.push(
+  tbl('table4','Table 4 — Well',[
+    sec('4.1 Equipment in the pit',[
+      it('a)','Is a pit inspection control station provided within 0.3 m of the refuge space in accordance with BS EN 81-20:2014, 5.2.1.5.1b)?',[y()]),
+      it('b)','Where there are multiple control stations switched to "INSPECTION", confirm that the lift cannot move, or can only move when the same buttons on the inspection control stations are pressed simultaneously, in accordance with BS EN 81-20:2014, 5.12.1.5.2.1i).',[y()]),
+      it('c)','Confirm that the stopping devices in the pit have been positioned correctly in accordance with BS EN 81-20:2014, 5.2.1.5.1a).',[y()],'Pit depth ≤ 1.6 m: max 2.0 m from pit floor, min 0.4 m above the lowest floor landing and less than 0.75 m horizontally from the door frame inner edge. Pit depth > 1.6 m: two stop switches — upper min 1.0 m above the lowest landing floor and less than 0.75 m horizontally from the doorframe inner edge; lower max 1.2 m above pit floor and operable from a refuge space.'),
+      it('d)','Confirm that returning the car to normal operation is in accordance with BS EN 81-20:2014, 5.12.1.5.2.2 (pit inspection station back to normal, landing doors closed and locked, stopping devices inactive, electrical reset device outside the well operated).',[y()]),
+      it('e)','Is the landing door lock accessible in accordance with BS EN 81-20:2014, 5.3.9.3.5?',[yn()]),
+      it('f)','Is the slowdown of the machine monitored in accordance with BS EN 81-20:2014, 5.2.5.6.1.2 and 5.12.1.3?',[yn()]),
+      it('g)','Is there an anti-rebound device fitted in accordance with BS EN 81-20:2014, 5.2.5.6.1.3?',[yn()]),
+    ]),
+    sec('4.2 Clearance and run-bys (to be answered in conjunction with Annex A)',[
+      it('a)','With the counterweight at its lowest position for traction lifts and the ram at its highest position for hydraulic lifts, according to Table A.1, confirm with reference to Figure A.2 and Figure A.4 that the following conditions are met.',[]),
+      it('1)','The rail lengths can accommodate a further travel of at least 0.1 m in accordance with BS EN 81-20:2014, 5.2.5.6.2 (traction) or 5.2.5.6.4.1 (hydraulic).',[tf('Specified','m'),tf('Actual','m')]),
+      it('2)','The free vertical distance between the lowest part of the ceiling of the well and the highest item of equipment on the car roof [excluding 3) and 4) below] is at least 0.5 m, in accordance with BS EN 81-20:2014, 5.2.5.7.2a).',[tf('Specified','m'),tf('Actual','m')]),
+      it('3)','The free vertical distance between the lowest part of the ceiling of the well and the highest part of guide shoes/rollers, rope attachments, header or parts of vertically sliding doors is at least 0.1 m within a 0.4 m horizontal distance of the projection of the lift car, in accordance with BS EN 81-20:2014, 5.2.5.7.2b).',[tf('Specified','m'),tf('Actual','m')]),
+      it('4)','The vertical distance and clearances around the car top balustrade are in accordance with BS EN 81-20:2014, 5.2.5.7.2c).',[yn()]),
+      it('5)','Horizontal ledges where there is no balustrade are in accordance with BS EN 81-20:2014, 5.2.5.2.2.2.',[yn()]),
+      it('b)','For traction lifts with the counterweight at its lowest position and for hydraulic lifts with the ram at its extended position (see Table A.1), is there sufficient free volume above the car to accommodate the required number of refuge space(s) and signage in accordance with BS EN 81-20:2014, 5.2.5.7.1?',[tf('Specified height','m'),y()]),
+      it('c)','Is the dimension of any standing area(s) on the car roof to the first striking point above at least the height of the refuge space in b) above, in accordance with BS EN 81-20:2014, 5.2.5.7.3?',[tf('Specified','m'),tf('Actual','m')]),
+      it('d)','With any counterweight/balancing weight in its highest position according to Table A.1, is the further guided travel at least 0.1 m in accordance with BS EN 81-20:2014, 5.2.5.6.2 (traction) or 5.2.5.6.4.2 (hydraulic)?',[yn()]),
+      it('e)','For hydraulic indirect acting lifts, confirm that there is at least 0.1 m above the ram to the first striking point in accordance with BS EN 81-20:2014, 5.2.5.7.4.',[yn()]),
+      it('f)','With the car resting at its lowest position according to Table A.1, confirm, with reference to Figure A.5, that the following conditions are met.',[]),
+      it('1)','There is sufficient free volume below the car to accommodate the required number of refuge space(s) and signage as required by BS EN 81-20:2014, 5.2.5.8.1.',[tf('Specified height','m'),y()]),
+      it('2)','There is a free vertical space between the bottom of the pit and the lowest part of the car [excluding the area in 3) and 4) below] of at least 0.5 m, in accordance with BS EN 81-20:2014, 5.2.5.8.2a).',[tf('Actual','m'),y()]),
+      it('3)','There is a free vertical distance of not less than 0.1 m within a horizontal distance of 0.15 m between the apron or parts of the vertical sliding door and adjacent walls, in accordance with BS EN 81-20:2014, 5.2.5.8.2a)1).',[tf('Actual','m'),y()]),
+      it('4)','There is a free vertical distance of not less than the distance provided for in Figure A.1, in accordance with BS EN 81-20:2014, 5.2.5.8.2a)2).',[tf('Actual','m'),y()]),
+      it('5)','Except for the items in 3) and 4) above, there is a free vertical distance between the highest parts in the pit (e.g. tensioning device for compensation ropes being in its highest position, jack supports, pipes and other fittings) and the lowest part of the car of at least 0.3 m, in accordance with BS EN 81-20:2014, 5.2.5.8.2b).',[tf('Actual','m'),y()]),
+      it('6)','For hydraulic lifts, if the jack is inverted, the distance between the ram head and the first striking point in the pit is at least 0.5 m (0.1 m with a screen) in accordance with BS EN 81-20:2014, 5.2.5.8.2c).',[tf('Actual','m'),yn()]),
+      it('7)','For hydraulic lifts, if there is a telescopic jack with a guiding yoke, there is 0.5 m between the lowest yoke and the pit floor with the jack fully collapsed in accordance with BS EN 81-20:2014, 5.2.5.8.2d).',[tf('Actual','m'),yn()]),
+    ]),
+    sec('4.3 Reduced stroke buffering',[
+      it(null,'Does the terminal speed reduction system ensure that the buffer impact speed is appropriate to the stroke of the buffer in accordance with BS EN 81-20:2014, 5.8.2.2.2?',[yn()]),
+    ]),
+    sec('4.4.1 Buffers — Car buffers',[
+      it('a)','Confirm that the buffers are securely fixed and correctly aligned to the corresponding striking point.',[y()]),
+      it('b)','Energy accumulation buffers (linear type), e.g. spring buffers. With the car and its rated load placed on the buffer(s), and the ropes slack, does the compression correspond to that given in the technical documentation (as provided by the buffer or lift supplier) in accordance with BS EN 81-20:2014, 6.3.7a)?',[yn()]),
+      it('c)','Energy accumulation buffers (non-linear type), e.g. polymer buffers. What is the compression distance to be used in the calculation of the pit clearance dimensions?',[tf('Specified')]),
+      it('d)','Energy dissipation buffers, e.g. hydraulic buffers.',[]),
+      it('1)','With the car and its rated load brought into contact with the buffer at the buffer design speed, confirm that there is no deterioration to the lift or buffer, in accordance with BS EN 81-20:2014, 6.3.7b).',[y()]),
+      it('2)','Confirm the correct operation of the electrical safety contact, monitoring the return of the buffer to its normal extended position in accordance with BS EN 81-20:2014, 5.8.2.2.4.',[y()]),
+    ],{na:true}),
+    sec('4.4.2 Buffers — Counterweight buffers',[
+      it('a)','Energy accumulation buffers (linear type), e.g. spring buffers. When the counterweight with empty car is placed on the buffer(s), and the ropes are made slack, confirm that the compression corresponds to that given in the technical documentation (as provided by the buffer or lift supplier) in accordance with BS EN 81-20:2014, 6.3.7a).',[yn()]),
+      it('b)','Energy accumulation buffers (non-linear type), e.g. polymer buffers. What is the compression distance to be used in the calculation of the pit clearances dimensions?',[tf('Specified')]),
+      it('c)','Energy dissipation buffers, e.g. hydraulic buffers.',[]),
+      it('1)','When the counterweight with empty car is brought into contact with the buffer at the speed for which the buffer is designed, confirm that there is no deterioration to the lift, in accordance with BS EN 81-20:2014, 6.3.7b).',[y()]),
+      it('2)','Confirm the correct operation of the electrical safety contact, monitoring the return of the buffer to its normal extended position in accordance with BS EN 81-20:2014, 5.8.2.2.4.',[y()]),
+    ],{na:true}),
+    sec('4.5 Buffer pedestal',[
+      it(null,'Confirm that, where required for buffers fixed to the car or counterweight, obstacle(s)/pedestal(s) show the position of impact area(s) of buffer(s) in accordance with BS EN 81-20:2014, 5.8.1.1 and 5.8.1.3 (hydraulic).',[yn()]),
+    ]),
+    sec('4.6 Protection in the well',[
+      it('a)','Confirm that in the case of a fully enclosed well there are no gaps in the enclosure except those listed in BS EN 81-20:2014, 5.2.5.2.2.1.',[yn()]),
+      it('b)','Is there a rigid counterweight screen fitted along with a notice providing details of counterweight to buffer clearance in accordance with BS EN 81-20:2014, 5.2.5.5.1?',[yn()]),
+      it('c)','For adjacent lifts, is there a screen in the pit extending 2.5 m above the lowest landing in accordance with BS EN 81-20:2014, 5.2.5.5.2?',[yn()]),
+      it('d)','If the distance between the moving parts of adjacent lifts is less than 0.5 m, is there a full height screen in accordance with BS EN 81-20:2014, 5.2.5.5.2.2?',[yn()]),
+      it('e)','For partially enclosed wells, is the enclosure in accordance with BS EN 81-20:2014, 5.2.5.2.3?',[yn()]),
+      it('f)','Confirm that all the other requirements of BS EN 81-20:2014, 5.2.5.2.3 are satisfied.',[yn()]),
+      it('g)','Where required, does the well ventilation conform to BS EN 81-20:2014, 5.2.1.3?',[yn()],'Only where visual examination suggests non-compliance should further investigation be undertaken.'),
+      it('h)','Does the wall facing the car entrance conform to BS EN 81-20:2014, 5.2.5.3.2?',[y()]),
+      it('i)','Have rotating pulleys in the well been guarded in accordance with BS EN 81-20:2014, 5.5.7?',[yn()]),
+      it('j)','Where there are accessible areas under the pit, has a counterweight or balancing weight safety gear been fitted in accordance with BS EN 81-20:2014, 5.2.5.4?',[yn()]),
+      it('k)','Does the well meet the requirements of BS EN 81-20:2014, 5.2.1.8 and 5.2.1.9, particularly in relation to any glass used in its construction?',[y()]),
+      it('l)','Confirm that there is no equipment installed in the lift well which is not associated with the safe operation of the lift other than as listed in BS EN 81-20:2014, 5.2.1.2.1.',[y()]),
+      it('m)','Confirm that all doors and trap doors associated with the well are in accordance with BS EN 81-20:2014, 5.2.3.2, 5.2.3.3a) b) and c).',[yn()]),
+      it('n)','Confirm that all doors and trap doors associated with the well are in accordance with BS EN 81-20:2014, 5.2.3.3d) e) and f).',[yn()]),
+    ]),
+    sec('4.7 Landing door assemblies',[
+      it('a)','Is the door at least 2 m in height in accordance with BS EN 81-20:2014, 5.3.2.1?',[y()]),
+      it('b)','Is the running clearance between door panels, and between panels and uprights, lintels and sills 6 mm or less in accordance with BS EN 81-20:2014, 5.3.1.4?',[y()]),
+      it('c)','Confirm that no recess or projection on the face of the sliding door panels exceeds 3 mm in accordance with BS EN 81-20:2014, 5.3.6.1.',[y()]),
+      it('d)','Is there a fire test certificate available to BS EN 81-58 for fire resistance of at least the fire rating of the installation, if required, in accordance with BS EN 81-20:2014, 5.3.5.2?',[tf('Type'),tf('Rating','min'),yn()]),
+      it('e)','If the answer to d) is YES, are the landing doors correctly installed?',[y()]),
+      it('f)','Are glass panels (if any) correctly marked in accordance with BS EN 81-20:2014, 5.3.5.3.7?',[tf('Specified'),yn()]),
+      it('g)','Has one of the options for child protection in BS EN 81-20:2014, 5.3.6.2.1i) been adopted?',[tf('Specified'),yn()]),
+    ]),
+    sec('4.8 Lighting and outlet sockets',[
+      it('a)','Does the lighting in the well conform to BS EN 81-20:2014, 5.2.1.4, 5.2.1.5.1d) and 5.10.7 with regard to lighting levels, position and switching?',[tf('At working areas','lux'),y()]),
+      it(null,'',[tf('Between working areas','lux'),y()]),
+      it('b)','Has an electrical outlet socket been provided in the pit in accordance with BS EN 81-20:2014, 5.2.1.5.1c)?',[y()]),
+    ]),
+    sec('4.9 Car and counterweight/balancing weight guide rails',[
+      it('a)','Does the designation of the guide rails conform to that specified?',[tf('Car — Specified'),y()]),
+      it(null,'',[tf('CWT — Specified'),y()]),
+      it('b)','Does the pitch of the rail fixings conform to the layout drawing?',[y()]),
+    ]),
+  ])
+);
+SHEET_3.tables.push(
+  tbl('table5','Table 5 — Car, inspection operation and entrance clearances',[
+    sec('5.1 Car',[
+      it('a)','What is the weight of the empty car?',[tf('Specified','kg')],'Only where the person conducting the test has cause to doubt the weight specified is further investigation required. Locally applied finishes need to be allowed for in minimum and maximum car weights for testing of safety gear and traction.'),
+      it('b)','Is the available floor area, related to the rated load and maximum number of passengers, in accordance with BS EN 81-20:2014, 5.4.2?',[tf('Specified','m²'),tf('Actual','m²')]),
+      it('c)','Where loading devices are excluded from the rated load but enter the car for loading and unloading, have notices been provided in accordance with BS EN 81-20:2014, 5.4.2.2.1b)5)?',[yn()]),
+      it('d)','Is the inside of the car at least 2 m in height in accordance with BS EN 81-20:2014, 5.4.1?',[y()]),
+      it('e)','Is each glass panel (if used) marked in accordance with BS EN 81-20:2014, 5.4.3.2.5?',[tf('Doors',''),yn()]),
+      it(null,'',[tf('Walls',''),yn()]),
+      it('f)','Are the car materials of limited combustibility in accordance with BS EN 81-20:2014, 5.4.4?',[y()]),
+      it('g)','Where glass panels are lower than 1.1 m from the floor, are handrails provided in accordance with BS EN 81-20:2014, 5.4.3.3?',[yn()]),
+      it('h)','Has one of the options for child protection in accordance with BS EN 81-20:2014, 5.3.6.2.1i) been adopted?',[tf('Specified'),y()]),
+      it('i)','Is the load plate in the car in accordance with BS EN 81-20:2014, 5.4.2.3.2?',[y()]),
+      it('j)','Does the emergency alarm device allow two-way communication with a rescue service in accordance with BS EN 81-28 as required by BS EN 81-20:2014, 5.12.3.1?',[yn()]),
+      it('k)','Has ventilation been included in the car in accordance with BS EN 81-20:2014, 5.4.9 and E.3.2?',[y()]),
+      it('l)','Does the car lighting conform to BS EN 81-20:2014, 5.4.10.1?',[tf('','lux'),y()]),
+      it('m)','Does the car emergency lighting conform to BS EN 81-20:2014, 5.4.10.4b)?',[tf('','lux'),y()]),
+      it('n)','Does the car overload device operate in accordance with BS EN 81-20:2014, 5.12.1.2?',[y()]),
+      it('o)','Does the apron conform to BS EN 81-20:2014, 5.4.5 with regard to dimensions and strength?',[tf('Dimensions and strength',''),y()]),
+      it(null,'',[tf('Correctly fitted',''),y()]),
+      it('p)','Are the emergency doors and trap doors, including their electrical safety contacts, in accordance with BS EN 81-20:2014, 5.4.6?',[yn()]),
+    ]),
+    sec('5.2 Car roof (to be answered in conjunction with Annex B)',[
+      it('a)','Has the car top been fitted with controls, stopping devices and socket outlets in accordance with BS EN 81-20:2014, 5.4.8?',[y()]),
+      it('b)','Is the car top station in accordance with BS EN 81-20:2014, 5.12.1.5 in construction and operation, and in neutralizing of other controls, e.g. normal operation controls, emergency operation, levelling/relevelling and door operation?',[y()]),
+      it('c)','Is the car roof emergency lighting in accordance with BS EN 81-20:2014, 5.4.10.4c)?',[tf('','lux'),y()]),
+      it('d)','Does the toe board on the car roof conform to BS EN 81-20:2014, 5.4.7.2a) in accordance with Figure B.1?',[y()]),
+      it('e)','Does the balustrade on the car roof conform to BS EN 81-20:2014, 5.4.7.2, 5.4.7.3 and 5.4.7.4 with regard to its strength and dimensions in accordance with Figure B.1?',[yn()]),
+    ]),
+    sec('5.3 Car entrance clearances',[
+      it('a)','Is the running clearance between door panels, and between panels and uprights, lintels and sills 6 mm or less in accordance with BS EN 81-20:2014, 5.3.1.4?',[y()]),
+      it('b)','Confirm that no recess or projection on the face of sliding door panels exceeds 3 mm in accordance with BS EN 81-20:2014, 5.3.6.1.',[y()]),
+      it('c)','Is the horizontal distance between the sill of the car and the sill of the landing doors 35 mm or less in accordance with BS EN 81-20:2014, 5.3.4.1?',[y()]),
+      it('d)','Is the horizontal distance between the leading edges of car and landing doors less than 120 mm during the whole of their opening in accordance with BS EN 81-20:2014, 5.3.4.2?',[y()]),
+      it('e)','Is the distance between the inner surface of the well and the sill or framework of the car entrance or door 0.15 m or less, or 0.2 m if over a height not exceeding 0.5 m, in accordance with BS EN 81-20:2014, 5.2.5.3.1?',[y()]),
+      it('f)','If the answer to e) is not yes, does the car door mechanically lock when out of the unlocking zone, in accordance with BS EN 81-20:2014, 5.2.5.3.1c) and 5.3.9.2?',[yn()]),
+      it('g)','Confirm that where there are combinations of door types, the clearances between them do not exceed 150 mm in accordance with BS EN 81-20:2014, 5.3.4.3.',[yn()]),
+    ]),
+    sec('5.4 Landing and car door tests',[
+      it('a)','Is the force to prevent closing 150 N or less in accordance with BS EN 81-20:2014, 5.3.6.2.2.1c)?',[yn()],'If appropriate, the tests in 5.4 should be carried out with the car and landing doors coupled.'),
+      it('b)','Is the force to prevent opening of glass doors 150 N or less in accordance with BS EN 81-20:2014, 5.3.6.2.2.1h)?',[yn()]),
+      it('c)','Is the kinetic energy 10 J or less in accordance with BS EN 81-20:2014, 5.3.6.2.2.1a)?',[yn()]),
+      it('d)','Do all the protective devices reverse the doors in accordance with BS EN 81-20:2014, 5.3.6.2.2.1b)?',[yn()]),
+      it('e)','Has a door re-open button been provided and does it open the doors at the landing in accordance with BS EN 81-20:2014, 5.3.6.3?',[yn()]),
+      it('f)','If the doors are able to close with the protective device deactivated or having failed, is the kinetic energy no more than 4 J and accompanied by an audible signal, in accordance with BS EN 81-20:2014, 5.3.6.2.2.1b)4)?',[yn()]),
+      it('g)','With a mechanical force of 150 N, confirm that there are no gaps which exceed 30 mm for side-opening doors or 45 mm for centre-opening doors, in accordance with BS EN 81-20:2014, 5.3.5.3.3.',[y()]),
+      it('h)','Is the unlocking zone 0.2 m or less above or below landing levels (or 0.35 m for simultaneously operated car and landing doors) in accordance with BS EN 81-20:2014, 5.3.8.1?',[y()]),
+      it('i)','Does the local lighting provide at least 50 lux on the landing sill in accordance with BS EN 81-20:2014, 5.3.7.1?',[tf('','lux'),y()]),
+      it('j)','Does the automatic mechanical self-closing mechanism on each set of landing doors close and lock, when released from a gap of 100 mm, in accordance with BS EN 81-20:2014, 5.3.9.3.4 and 6.3.14?',[y()]),
+      it('k)','Can each set of landing doors be unlocked from outside the well with an emergency key in accordance with BS EN 81-20:2014, 5.3.9.3.1?',[y()]),
+      it('l)','Is the unlocking triangle within the heights stated in BS EN 81-20:2014, 5.3.9.3.2?',[y()],'If the unlocking key is longer than 0.20 m it is regarded as a special tool and needs to be available at the site.'),
+      it('m)','Does the unlocking key have attached a label warning against its unauthorized use to lock the door after it has been closed, in accordance with BS EN 81-20:2014, 7.2.2h)?',[y()]),
+      it('n)','Can the car doors be manually opened within the unlocking zone with a force of less than 300 N with the power off, in accordance with BS EN 81-20:2014, 5.3.15.1?',[y()]),
+      it('o)','Is the maximum force to prevent opening of the folding doors 150 N in accordance with BS EN 81-20:2014, 5.3.6.2.2.1e)?',[yn()]),
+      it('p)','Has a restrictor mechanism been provided to limit the opening of the car door to 50 mm in accordance with BS EN 81-20:2014, 5.3.15.2?',[yn()]),
+      it('q)','Are any vertically sliding doors in accordance with BS EN 81-20:2014, 5.3.6.2.2.3?',[yn()]),
+      it('r)','Do the contacts at each landing entrance stop and prevent movement of the car outside the unlocking zone when broken, in accordance with BS EN 81-20:2014, 5.3.9.4?',[y()]),
+      it('s)','Are the mechanical locks at each landing entrance proved for positive locking in accordance with BS EN 81-20:2014, 5.3.10?',[y()]),
+      it('t)','Does the car door lock function correctly (if fitted) in accordance with BS EN 81-20:2014, 5.3.9.2?',[yn()]),
+      it('u)','Confirm that there is no car movement outside the unlocking zone when the car door/gate contacts or any panel of a multi-panel door is open, in accordance with BS EN 81-20:2014, 5.3.13.',[y()]),
+      it('v)','Is the "car here" indicator in accordance with BS EN 81-20:2014, 5.3.7.2 for manual doors?',[yn()]),
+    ]),
+  ])
+);
+SHEET_3.tables.push(
+  tbl('table6','Table 6 — Suspension, compensation, braking and traction',[
+    sec('6.1.1 Suspension ropes',[
+      it('a)','Number.',[tf('Specified'),tf('Actual')]),
+      it('b)','Nominal diameter.',[tf('Specified','mm'),tf('Actual','mm')]),
+      it('c)','Lay and construction.',[tf('Specified'),tf('Actual')]),
+      it('d)','Are the correct ropes supplied in accordance with BS EN 12385-5 and is the test certificate available and in order? (A copy is sufficient.) (See BS EN 81-20:2014, 5.5.1.2.)',[y()]),
+    ],{na:true}),
+    sec('6.1.2 Rope anchorages',[
+      it(null,'Type of termination.',[tf('Car'),tf('CWT/BWT (if applicable)'),tf('Suspension points')]),
+      it(null,'Are the rope terminations correctly made and secure in accordance with BS EN 81-20:2014, 5.5.2.3?',[y()]),
+      it(null,'Do the rope terminations conform to BS EN 81-20:2014, 5.5.5, ensuring distribution of load between ropes?',[y()]),
+    ],{na:true}),
+    sec('6.1.3 Suspension chains',[
+      it('a)','Number.',[tf('Specified'),tf('Actual')]),
+      it('b)','Pitch.',[tf('Specified','mm'),tf('Actual','mm')]),
+      it('c)','Type and construction.',[tf('Specified'),tf('Actual')]),
+      it('d)','Confirm that the correct chains have been supplied and that the test certificate is available and in order (a copy is sufficient).',[y()]),
+      it('e)','Do the chain terminations conform to BS EN 81-20:2014, 5.5.2.4 and 5.5.5.1, ensuring distribution of loads between chains?',[y()]),
+    ],{na:true}),
+    sec('6.2 Slack suspension device',[
+      it(null,'Does the slack suspension device operate correctly in accordance with BS EN 81-20:2014, 5.5.5.3?',[yn()]),
+    ]),
+    sec('6.3 Compensation',[
+      it(null,'Confirm that all compensation is the correct type.',[tf('Specified'),tf('Actual')]),
+      it(null,'Confirm that any tension or anti-rebound device, including its electrical safety contact, is in accordance with BS EN 81-20:2014, 5.5.6.1c).',[yn()]),
+    ],{na:true}),
+    sec('6.4 Traction/braking checks',[
+      it('a)','Is the balance correct in accordance with BS EN 81-20:2014, 6.3.3?',[tf('Specified'),y()]),
+      it('b)','Confirm that the brake stops the lift car when the supply is interrupted with 125% load in the car and at rated speed in the down direction, in accordance with BS EN 81-20:2014, 6.3.1a).',[y()]),
+      it('c)','With one brake set disabled, confirm that the brake decelerates the car with rated load at rated speed in the down direction, in accordance with BS EN 81-20:2014, 6.3.1b).',[y()]),
+      it('d)','Confirm that the car moves when the brake is released manually under the loading conditions, in accordance with BS EN 81-20:2014, 6.3.1c).',[y()]),
+      it('e)','Is rope traction maintained during emergency stopping as required below?',[]),
+      it('1)','With the car empty and travelling upwards at rated speed, is traction maintained in the upper part of the well in accordance with BS EN 81-20:2014, 6.3.3a)?',[y()]),
+      it('2)','With the car loaded to 125% and travelling downwards at rated speed, is traction maintained in the lower part of the well in accordance with BS EN 81-20:2014, 6.3.3b)?',[y()]),
+      it('f)','When the counterweight is brought into contact with the buffer, confirm that the ropes slip or the car is not raised to a dangerous position, in accordance with BS EN 81-20:2014, 5.5.3c) and 6.3.3.',[y()],'The test in f) may be performed with the empty car at any speed between zero and inspection speed.'),
+    ],{na:true}),
+  ]),
+  tbl('table7','Table 7 — Safety contacts and circuits',[
+    sec('7.1 Safety contacts and circuits',[
+      it('a)','Are the final limit switches positioned and operating correctly in accordance with BS EN 81-20:2014, 5.12.2?',[y()]),
+      it('b)','Do the stopping devices (where required) in the pit, in the machinery spaces and pulley room, on the car top, at the inspection device, at the lift machine and at the test panel stop and prevent movement of the car when operated? [See BS EN 81-20:2014, 5.2.1.5.1a), 5.2.1.5.2c), 5.4.8b), 5.12.1.5.1.2d), 5.12.1.11.1e), 5.12.1.11.1f).]',[y()]),
+      it('c)','Has the safety chain been designed to ensure that an earth fault in the most remote safety contact causes immediate stopping or prevents restarting in accordance with BS EN 81-20:2014, 5.11.1.4?',[y()]),
+      it('d)','Does the phase reversal protection function correctly in accordance with BS EN 81-20:2014, 5.11.1.2j)?',[yn()]),
+      it('e)','Confirm that the levelling and re-levelling circuits operate correctly in accordance with BS EN 81-20:2014, 5.12.1.4.',[yn()]),
+      it('f)','Do all electrical safety devices on any sliding landing door panels that are not directly mechanically linked operate correctly in accordance with BS EN 81-20:2014, 5.3.11.2?',[yn()]),
+      it('g)','For two rope/chain suspension or for hydraulic lifts, does the slack rope safety device operate correctly in accordance with BS EN 81-20:2014, 5.5.5.3?',[yn()]),
+      it('h)','Does the electrical slow-down system operate correctly for the reduced stroke buffering, including any non-electrical device, in accordance with BS EN 81-20:2014, 5.12.1.3?',[yn()]),
+      it('i)','Do all other electrical safety contacts stop and prevent movement of the car when operated in accordance with BS EN 81-20:2014, 5.11.2 and Annex A?',[y()]),
+    ]),
+  ]),
+  tbl('table8','Table 8 — Car and balancing weight safety gear and overspeed protection',[
+    sec('8.1 Car safety gear',[
+      it('a)','Does the safety gear stop the car, in the downward direction, when operated by the overspeed governor and engaging at the appropriate speed, with the load uniformly distributed at:',[]),
+      it(null,'Rated load at rated speed, for instantaneous safety gear on traction lifts in accordance with BS EN 81-20:2014, 6.3.4a)1)?',[yn()]),
+      it(null,'125% of rated load at rated speed, for instantaneous safety gear on hydraulic lifts in accordance with BS EN 81-20:2014, 6.3.4a)2)?',[yn()]),
+      it(null,'125% of rated load at rated speed or lower, for progressive safety gear on traction lifts in accordance with BS EN 81-20:2014, 6.3.4b)?',[yn()]),
+      it(null,'100% of rated load at rated speed or lower, for progressive safety gear on hydraulic lifts in accordance with BS EN 81-20:2014, 6.3.4b)?',[yn()]),
+      it(null,'125% of rated load at rated speed or lower, for progressive safety gear on hydraulic lifts where the rated load is smaller than the value in BS EN 81-20:2014, Table 6, in accordance with BS EN 81-20:2014, 6.3.4b)?',[yn()]),
+      it('b)','Is the floor of the lift car sloping no more than 5% from horizontal in accordance with BS EN 81-20:2014, 5.4.3.2.1?',[y()]),
+      it('c)','After the test, confirm that no deterioration that could adversely affect normal use of the lift has occurred, in accordance with BS EN 81-20:2014, 6.3.4.',[y()]),
+      it('d)','Confirm that the electrical safety device operates correctly in accordance with BS EN 81-20:2014, 5.6.2.1.5.',[y()]),
+    ],{na:true}),
+    sec('8.2 Car overspeed governor',[
+      it('a)','Does the electrical safety device stop the lift in accordance with BS EN 81-20:2014, 5.6.2.2.1.6a)?',[y()]),
+      it('b)','Is the governor sealed (if adjustable) in accordance with BS EN 81-20:2014, 5.6.2.2.1.5?',[yn()]),
+      it('c)','Is the correct rope type installed?',[tf('Specified'),y()]),
+    ],{na:true}),
+    sec('8.3 Counterweight/balancing weight safety gear',[
+      it('a)','Does the safety gear stop the descending counterweight/balancing weight when operated and engaging at appropriate speed, with the car empty, at:',[]),
+      it(null,'Rated speed, for instantaneous safety gear in accordance with BS EN 81-20:2014, 6.3.5a)?',[yn()]),
+      it(null,'Rated speed or lower, for progressive safety gear in accordance with BS EN 81-20:2014, 6.3.5b)?',[yn()]),
+      it('b)','After the test, confirm that no deterioration that could adversely affect normal use of the lift has occurred, in accordance with BS EN 81-20:2014, 6.3.5.',[y()]),
+    ],{na:true}),
+    sec('8.4 Counterweight/balancing weight overspeed governor',[
+      it('a)','If fitted, does the electrical safety device stop the lift in accordance with BS EN 81-20:2014, 5.6.2.2.1.6a)?',[yn()]),
+      it('b)','Is the governor sealed (if adjustable) in accordance with BS EN 81-20:2014, 5.6.2.2.1.5?',[yn()]),
+      it('c)','Is the correct rope type installed?',[tf('Specified'),y()]),
+    ],{na:true}),
+    sec('8.5 Pawl device',[
+      it('a)','Does the pawl device stop the car travelling down at rated speed with 125% load uniformly distributed, in accordance with BS EN 81-20:2014, 6.3.6a)?',[y()]),
+      it('b)','After the test, confirm that no deterioration that could adversely affect normal use of the lift has occurred. [See BS EN 81-20:2014, 6.3.6b).]',[y()]),
+      it('c)','Does the pawl device engage on its stops at each landing to support the car, in accordance with BS EN 81-20:2014, 5.6.5.1 and 5.6.5.9.1?',[y()]),
+      it('d)','Does the pawl device properly clear its supports when the car travels through the lift well, in accordance with BS EN 81-20:2014, 5.8.1.3 and 6.3.6b)?',[y()]),
+      it('e)','Is the buffer stroke correct for the pawl device in accordance with BS EN 81-20:2014, 6.3.6c)?',[y()]),
+    ],{na:true}),
+    sec('8.6 Electrical anti-creep device',[
+      it(null,'Does the system operate correctly in accordance with BS EN 81-20:2014, 5.12.1.10?',[y()]),
+    ],{na:true}),
+    sec('8.7 Ascending car overspeed protection',[
+      it('a)','Does the device function correctly, with the empty car ascending at least at rated speed, in accordance with BS EN 81-20:2014, 6.3.11?',[y()]),
+      it('b)','Does the electrical safety device stop the lift in accordance with BS EN 81-20:2014, 5.6.6.5?',[y()]),
+      it('c)','After the test, confirm that no deterioration that could adversely affect normal use of the lift has occurred.',[y()]),
+    ]),
+    sec('8.8 Unintended car movement protection (UCMP) means',[
+      it('a)','Confirm that the self-monitoring operates correctly in accordance with BS EN 81-20:2014, 5.6.7.3.',[y()],'The method of inspection should be defined within the certification.'),
+      it('b)','Confirm that the protection means stops the car within the required distance in accordance with BS EN 81-20:2014, 5.6.7.5 and 6.3.13.',[y()]),
+      it('c)','Confirm that the electrical safety device stops the lift in accordance with BS EN 81-20:2014, 5.6.7.8.',[y()]),
+    ]),
+  ])
+);
+SHEET_3.tables.push(
+  tbl('table9','Table 9 — Measurement of system parameters',[
+    sec('9.1 General system tests',[
+      it('a)','Check the mains current (running with full load up) to ensure that it is within the specified limit.',[tf('Specified','A'),tf('Actual','A')],'It is important to disconnect any energy storage or energy reduction systems before conducting this test. Guidance can be found in BS ISO 25745-2:2015, 5.6.'),
+      it('b)','Measure and record the speeds and motor current when the car is at mid-point of travel (see grid below).',[],'Manufacturers are allowed to use dedicated or built-in test devices to prove that current/power and speed are within the specified limits.'),
+    ]),
+  ],null,{grid:true})
+);
+SHEET_3.tables.find(t=>t.id==='table9').sections.push(
+  sec('9.1 Lift speed and current readings (continued)',[
+    it('c)','For traction lifts, confirm that all the measured half loaded down speeds do not exceed the rated speed by more than 5%, in accordance with BS EN 81-20:2014, 5.9.2.4.',[yn()]),
+    it('d)','For hydraulic lifts, confirm that all the measured speeds (empty car up, loaded car down) do not exceed the rated speed by more than 8%, in accordance with BS EN 81-20:2014, 5.9.3.8.',[yn()]),
+    it('e)','Confirm that the stopping accuracy is within ±10 mm at all landings with balanced load and maintained within ±20 mm during loading or unloading at the most unfavourable floor, in accordance with BS EN 81-20:2014, 5.12.1.1.4 and 6.3.12.',[y()]),
+  ])
+);
+SHEET_3.tables.find(t=>t.id==='table9').sections.push(
+  sec('9.2 Hydraulic system tests',[
+    it('a)','State the full load static pressure with the car at the top floor.',[tf('','bar')]),
+    it('b)','Does the pressure relief valve operate at 140% full load pressure in accordance with BS EN 81-20:2014, 5.9.3.5.3.2?',[y()]),
+    it('c)','With 200% full load static pressure applied to the system for 5 min, confirm that there is no pressure drop due to leakage in accordance with BS EN 81-20:2014, 6.3.10.',[y()]),
+    it('d)','Is the integrity of the hydraulic system maintained after the 200% test in accordance with BS EN 81-20:2014, 6.3.10?',[y()]),
+    it('e)','Does the manual lowering automatically stop before the ropes or chain can become slack in accordance with BS EN 81-20:2014, 5.9.3.9.1.5?',[y()]),
+    it('f)','Confirm that the oil temperature overheating protection device functions correctly in accordance with BS EN 81-20:2014, 5.10.4.4.',[y()]),
+    it('g)','Does the pipe rupture valve stop the lift car with rated load uniformly distributed when descending at an overspeed in accordance with BS EN 81-20:2014, 6.3.8?',[yn()]),
+  ],{na:true})
+);
+SHEET_3.tables.push(
+  tbl('table10','Table 10 — Protective devices',[
+    sec('10.1 Lift motor windings',[
+      it(null,'Is motor protection provided in accordance with BS EN 81-20:2014, 5.10.4.2?',[y()]),
+    ]),
+    sec('10.2 Door and other motor windings',[
+      it(null,'Is motor protection provided in accordance with BS EN 81-20:2014, 5.10.4.2?',[yn()]),
+    ]),
+    sec('10.3 Motor run time limiter',[
+      it(null,'Confirm that all motor run time limiters provided operate in accordance with BS EN 81-20:2014, 5.9.2.7 (traction) or 5.9.3.10 (hydraulic).',[y()]),
+    ]),
+    sec('10.4 Lighting and socket outlet protection',[
+      it(null,'Confirm that all the lighting and socket electrical supplies are separate to that of the lift machine and have their own independent short circuit protection in accordance with BS EN 81-20:2014, 5.10.7.1 and 5.10.8.3.',[y()]),
+    ]),
+  ]),
+  tbl('table11','Table 11 — Electrical wiring examination',[
+    sec('11.1 Insulation resistance to earth',[
+      it(null,'Is the insulation resistance to earth for the electrical system in accordance with BS EN 81-20:2014, 5.10.1.3 and 6.3.2c)?',[tf('Value','MΩ'),y()]),
+    ]),
+    sec('11.2 Earthing',[
+      it(null,'Confirm that there is electrical continuity between the earth main terminal and all parts of the lift which might become accidentally live, in accordance with BS EN 81-20:2014, 6.3.2b).',[y()]),
+    ]),
+    sec('11.3 Electrical wiring',[
+      it('a)','Do the electrical conductors, including travelling cables, conform to BS EN 81-20:2014, 5.10.6.1 and 5.10.6.2?',[y()]),
+      it('b)','Is the wiring installed (for EMC compliance) in accordance with the manufacturer\u2019s instructions?',[y()]),
+      it('c)','Are the controller and other electrical equipment protected against direct contact with enclosures of at least IP2X, in accordance with BS EN 81-20:2014, 5.2.6.5.1.2, 5.10.1.2.2a) and 5.10.6.3.4?',[y()]),
+      it('d)','Are the controller and other electrical equipment protected against faults and indirect contact in accordance with BS EN 81-20:2014, 6.3.2d)?',[y()]),
+      it('e)','Confirm that a visual examination has been made to check for loose wires and damage and that all earth wires are connected in accordance with BS EN 81-20:2014, 6.3.2a).',[y()]),
+      it('f)','Confirm that the door bypass function is in accordance with BS EN 81-20:2014, 5.12.1.8.',[y()]),
+    ]),
+  ]),
+  tbl('table12','Table 12 — Documentation',[
+    sec('12.1 Documentation',[
+      it('a)','Is there an instruction manual in accordance with BS EN 81-20:2014, 7.2 and BS EN 13015?',[y()]),
+      it('b)','Is there a logbook in accordance with BS EN 81-20:2014, 7.3?',[y()]),
+    ]),
+  ]),
+  confirmationTable('table13','BS EN 81-20')
+);
+
+// ===================== Sheet registry =====================
+const SHEETS = [SHEET_9, SHEET_6, SHEET_5, SHEET_3];
+const SHEET_BY_ID = {}; SHEETS.forEach(s=>SHEET_BY_ID[s.id]=s);
+
+// ===================== State =====================
+let currentSheetId = null;
+let answers = {}; // fieldId -> value
+let siteInfo = { site:'', installer:'', drawing:'', serial:'', wiring:'', model:'' };
+let confirmSig = {}; // per-sheet signature fields
+
+function fieldKey(sheetId, path){ return sheetId+'::'+path; }
+
+// assign stable field ids to every field in every item, based on structural path
+function assignIds(sheet){
+  sheet.tables.forEach((table, ti)=>{
+    if(table.kind==='confirmation' || table.kind==='basicinfo') return;
+    (table.sections||[]).forEach((section, si)=>{
+      (section.items||[]).forEach((item, ii)=>{
+        item.fields.forEach((f, fi)=>{
+          f._id = fieldKey(sheet.id, 't'+ti+'s'+si+'i'+ii+'f'+fi);
+        });
+      });
+    });
+  });
+}
+SHEETS.forEach(assignIds);
+
+function countFields(sheet){
+  let total=0, done=0;
+  sheet.tables.forEach(table=>{
+    if(table.kind==='confirmation'){
+      ['a','b','c'].forEach(k=>{ total++; if(answers[sheet.id+'::confirm_'+k]) done++; });
+      return;
+    }
+    if(table.kind==='basicinfo'){
+      // count as a handful of fields
+      const keys=['site','installer','drawing','serial','wiring','model'];
+      keys.forEach(k=>{ total++; if((siteInfo[k]||'').trim()) done++; });
+      return;
+    }
+    (table.sections||[]).forEach(section=>{
+      (section.items||[]).forEach(item=>{
+        item.fields.forEach(f=>{
+          total++;
+          const v = answers[f._id];
+          if(f.kind==='yesna'){ if(v==='yes'||v==='na') done++; }
+          else if(f.kind==='yes'){ if(v==='yes') done++; }
+          else { if(v && String(v).trim()) done++; }
+        });
+      });
+    });
+  });
+  return {total, done};
+}
+
+
+// ===================== Rendering: Home =====================
+function renderHome(){
+  const app = document.getElementById('app');
+  const cards = SHEETS.map(s=>{
+    const partMatch = s.standard.match(/81-(\d+)/);
+    return `
+    <button class="plate" onclick="openSheet('${s.id}')">
+      <span class="rivet tl"></span><span class="rivet tr"></span><span class="rivet bl"></span><span class="rivet br"></span>
+      <div class="plate-code">${s.code}</div>
+      <div class="plate-name">${s.name}</div>
+      <div class="plate-desc">${s.desc}</div>
+      <div class="plate-foot"><span>${s.standard}</span><span class="go">OPEN →</span></div>
+    </button>`;
+  }).join('');
+
+  app.innerHTML = `
+    <div class="home-header">
+      <div class="home-eyebrow">Site Test Kit</div>
+      <div class="home-title">Lift Test<br>Sheets</div>
+      <div class="home-sub">Select the BS 8486 test sheet for this installation. Fill it in on site, then generate a PDF to keep with the job.</div>
+      <button id="installBtn" class="install-btn" style="display:none" onclick="promptInstall()">⬇ Install app</button>
+    </div>
+    <div class="plate-grid">${cards}</div>
+    <div class="home-footer-note">Based on BSI's BS 8486 series for examination and test of new lifts before putting into service. Digital equivalent for on-site use — not a substitute for the published standard.</div>
+  `;
+}
+
+function openSheet(id){
+  currentSheetId = id;
+  window.scrollTo(0,0);
+  renderSheet();
+}
+function goHome(){
+  currentSheetId = null;
+  window.scrollTo(0,0);
+  renderHome();
+}
+
+// ===================== Rendering: Sheet =====================
+function renderSheet(){
+  const sheet = SHEET_BY_ID[currentSheetId];
+  const app = document.getElementById('app');
+  const {total,done} = countFields(sheet);
+  const pct = total? Math.round(done/total*100) : 0;
+
+  const tablesHtml = sheet.tables.map(table=>renderTable(sheet, table)).join('');
+
+  app.innerHTML = `
+    <div class="sheet-header">
+      <button class="back-btn" onclick="goHome()">‹</button>
+      <div class="sheet-header-text">
+        <div class="sheet-header-code">${sheet.code}</div>
+        <div class="sheet-header-title">${sheet.name}</div>
+      </div>
+      ${gaugeSvg(pct)}
+    </div>
+    <div class="sheet-body">
+      <div class="info-banner">Tap Yes / N/A to mark each check. Fields with a keyboard icon accept typed values (dimensions, readings, names). Nothing leaves your device — generate a PDF at the bottom when you're done.</div>
+      ${tablesHtml}
+      <button class="reset-link" onclick="confirmReset()">Clear all answers on this sheet</button>
+    </div>
+    <div class="bottom-bar">
+      <div class="bottom-progress">
+        <div class="bottom-progress-track"><div class="bottom-progress-fill" style="width:${pct}%"></div></div>
+        <div class="bottom-progress-label">${done} / ${total} answered</div>
+      </div>
+      <button class="pdf-btn" id="pdfBtn" onclick="generatePdf()"><span class="spin"></span><span class="label">Generate PDF</span></button>
+    </div>
+  `;
+}
+
+function gaugeSvg(pct){
+  const r=18, c=2*Math.PI*r;
+  const off = c - (pct/100)*c;
+  return `<div class="gauge-wrap">
+    <svg width="46" height="46" viewBox="0 0 46 46">
+      <circle cx="23" cy="23" r="${r}" fill="none" stroke="#2c3542" stroke-width="4"></circle>
+      <circle cx="23" cy="23" r="${r}" fill="none" stroke="#f2a71b" stroke-width="4"
+        stroke-dasharray="${c}" stroke-dashoffset="${off}" stroke-linecap="round"></circle>
+    </svg>
+    <div class="gauge-pct">${pct}%</div>
+  </div>`;
+}
+
+function confirmReset(){
+  if(confirm('Clear every answer on this sheet? This cannot be undone.')){
+    Object.keys(answers).forEach(k=>{ if(k.startsWith(currentSheetId+'::')) delete answers[k]; });
+    if(currentSheetId==='bs8486-3'){ siteInfo = {site:'',installer:'',drawing:'',serial:'',wiring:'',model:''}; }
+    renderSheet();
+  }
+}
+
+
+// ===================== Rendering: Tables =====================
+function renderTable(sheet, table){
+  if(table.kind==='basicinfo') return renderBasicInfoTable(sheet, table);
+  if(table.kind==='confirmation') return renderConfirmationTable(sheet, table);
+
+  const sectionsHtml = (table.sections||[]).map(section=>renderSection(sheet, section)).join('');
+  const gridHtml = table.extra && table.extra.grid ? renderSpeedGrid(sheet) : '';
+
+  return `<div class="table-block">
+    <div class="table-title">${table.title}</div>
+    ${sectionsHtml.includes('%%GRID%%') ? sectionsHtml.replace('%%GRID%%', gridHtml) : sectionsHtml}
+  </div>`;
+}
+
+function renderSection(sheet, section){
+  const itemsHtml = section.items.map((item,idx)=>renderItem(sheet, item)).join('');
+  const naPill = section.sectionNA ? `<span class="sec-na">N/A applies to this whole section where noted</span>` : '';
+  let marker = '';
+  if(section.title.indexOf('Lift speed and current readings')>=0){ marker = '%%GRID%%'; }
+  return `<div class="section-block">
+    <div class="section-title"><span>${escapeHtml(section.title)}</span>${naPill}</div>
+    ${itemsHtml}
+    ${marker}
+  </div>`;
+}
+
+function renderItem(sheet, item){
+  const hasControls = item.fields.length>0;
+  const numHtml = item.num ? `<div class="item-num">${item.num}</div>` : `<div class="item-num"></div>`;
+  const textHtml = item.text ? `<div class="item-text">${escapeHtml(item.text)}</div>` : '';
+  const noteHtml = item.note ? `<div class="item-note">${escapeHtml(item.note)}</div>` : '';
+  const controlsHtml = hasControls ? `<div class="controls-row">${item.fields.map(f=>renderField(f)).join('')}</div>` : '';
+  return `<div class="item-row">
+    <div class="item-top">${numHtml}<div>${textHtml}${noteHtml}</div></div>
+    ${controlsHtml}
+  </div>`;
+}
+
+function renderField(f){
+  if(f.kind==='yesna'){
+    const v = answers[f._id];
+    return `
+      <div class="pill na ${v==='na'?'checked':''}" onclick="setToggle('${f._id}','na')"><span class="dot"></span>N/A</div>
+      <div class="pill ${v==='yes'?'checked':''}" onclick="setToggle('${f._id}','yes')"><span class="dot"></span>Yes</div>
+    `;
+  }
+  if(f.kind==='yes'){
+    const v = answers[f._id];
+    return `<div class="pill ${v==='yes'?'checked':''}" onclick="setToggle('${f._id}','yes')"><span class="dot"></span>Yes</div>`;
+  }
+  // text field
+  const val = answers[f._id] || '';
+  const size = f.unit ? 'narrow' : (f.label && f.label.length>10 ? 'wide' : '');
+  return `<div class="field">
+    ${f.label?`<span class="field-label">${escapeHtml(f.label)}</span>`:''}
+    <input type="text" inputmode="decimal" class="${size}" value="${escapeAttr(val)}"
+      oninput="setText('${f._id}', this.value)" placeholder="${f.unit?'':'—'}">
+    ${f.unit?`<span class="unit">${f.unit}</span>`:''}
+  </div>`;
+}
+
+function setToggle(id, val){
+  answers[id] = (answers[id]===val) ? null : val;
+  renderSheet();
+}
+function setText(id, val){
+  answers[id] = val;
+  // update progress bar/gauge live without full re-render (cheap re-render is fine here)
+  const {total,done} = countFields(SHEET_BY_ID[currentSheetId]);
+  const pct = total? Math.round(done/total*100):0;
+  const fill = document.querySelector('.bottom-progress-fill');
+  if(fill) fill.style.width = pct+'%';
+  const label = document.querySelector('.bottom-progress-label');
+  if(label) label.textContent = done+' / '+total+' answered';
+  const gauge = document.querySelector('.gauge-pct');
+  if(gauge) gauge.textContent = pct+'%';
+}
+
+function escapeHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function escapeAttr(s){
+  return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+}
+
+
+// ===================== Special table: Basic info (Table 1 of BS 8486-3) =====================
+function renderBasicInfoTable(sheet, table){
+  const f = (k)=> `<input type="text" value="${escapeAttr(siteInfo[k]||'')}" oninput="setSiteInfo('${k}', this.value)">`;
+  return `<div class="table-block">
+    <div class="table-title">${table.title}</div>
+    <div class="section-block">
+      <div class="sig-grid">
+        <div><span class="field-label">Site address</span>${f('site')}</div>
+        <div><span class="field-label">Installer</span>${f('installer')}</div>
+        <div><span class="field-label">Layout drawing reference no.</span>${f('drawing')}</div>
+        <div><span class="field-label">Lift serial number</span>${f('serial')}</div>
+        <div><span class="field-label">Electrical wiring diagram no.</span>${f('wiring')}</div>
+        <div><span class="field-label">Model / type name (if applicable)</span>${f('model')}</div>
+      </div>
+      <div class="item-row"><div class="item-text">Full basic-characteristics data (levels served, rated load/speed, power supply, supplementary standards, etc.) should be recorded in your site documentation. The fields above capture the key identifiers needed on the PDF cover sheet.</div></div>
+    </div>
+  </div>`;
+}
+function setSiteInfo(k,v){ siteInfo[k]=v; }
+
+// ===================== Special table: Confirmation of conformity =====================
+function renderConfirmationTable(sheet, table){
+  const std = table.extra.standardLabel;
+  const cKey = (k)=> sheet.id+'::confirm_'+k;
+  const pill = (k,label)=>{
+    const v = answers[cKey(k)];
+    return `<div class="pill ${v==='yes'?'checked':''}" onclick="setConfirm('${cKey(k)}','yes')"><span class="dot"></span>${label}</div>`;
+  };
+  const sig = (field, label)=>{
+    const key = sheet.id+'::sig_'+field;
+    return `<div><span class="field-label">${label}</span><input type="text" value="${escapeAttr(answers[key]||'')}" oninput="setText('${key}', this.value)"></div>`;
+  };
+  return `<div class="table-block">
+    <div class="table-title">${table.title}</div>
+    <div class="section-block">
+      <div class="item-row"><div class="item-text">Are all the items associated with the installation, for which the lift installer is not responsible, in a suitable state for the installation to be put into service?</div>
+        <div class="controls-row">${pill('a','Yes')}</div></div>
+      <div class="item-row"><div class="item-text">Does the lift conform to ${std}?</div>
+        <div class="controls-row">${pill('b','Yes')}</div></div>
+      <div class="item-row"><div class="item-text">Have all the questions in this test sheet been answered?</div>
+        <div class="controls-row">${pill('c','Yes')}</div></div>
+      <div class="sig-grid" style="border-top:1px solid var(--line);margin-top:6px;padding-top:16px;">
+        ${sig('name','Name (in capitals)')}
+        ${sig('position','Position')}
+        ${sig('company','Company')}
+        ${sig('date','Date')}
+        ${sig('place','Place of signature')}
+      </div>
+    </div>
+  </div>`;
+}
+function setConfirm(id, val){
+  answers[id] = (answers[id]===val)? null : val;
+  renderSheet();
+}
+
+// ===================== Special: Table 9.1 speed grid =====================
+const SPEED_GRID_ROWS = ['Empty — Up','Empty — Down','Balanced — Up','Balanced — Down','Rated — Up','Rated — Down'];
+const SPEED_GRID_COLS = [
+  {key:'rated', label:'Rated speed (m/s)'},
+  {key:'current', label:'Motor current (A)'},
+  {key:'level', label:'Levelling speed'},
+  {key:'relevel', label:'Re-levelling speed'},
+  {key:'insp', label:'Inspection speed'},
+  {key:'emerg', label:'Emergency op. speed'},
+];
+function renderSpeedGrid(sheet){
+  const rows = SPEED_GRID_ROWS.map((rowLabel, ri)=>{
+    const cells = SPEED_GRID_COLS.map(col=>{
+      const key = sheet.id+'::grid_r'+ri+'_'+col.key;
+      return `<td><input type="text" inputmode="decimal" value="${escapeAttr(answers[key]||'')}" oninput="setText('${key}', this.value)"></td>`;
+    }).join('');
+    return `<tr><td class="rowlabel">${rowLabel}</td>${cells}</tr>`;
+  }).join('');
+  const headerCells = SPEED_GRID_COLS.map(c=>`<th>${c.label}</th>`).join('');
+  return `<div class="grid-table-wrap">
+    <table class="speed-grid">
+      <thead><tr><th>Car loading / direction</th>${headerCells}</tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </div>`;
+}
+
+
+// ===================== PDF Generation (grid / checkbox test-sheet layout) =====================
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+// Build the list of "answer lines" to draw in the Answer column for one item.
+function buildAnswerLines(item){
+  return item.fields.map(f=>{
+    if(f.kind==='yesna'){
+      const v = answers[f._id];
+      return {type:'yn', naChecked: v==='na', yesChecked: v==='yes'};
+    }
+    if(f.kind==='yes'){
+      const v = answers[f._id];
+      return {type:'y', yesChecked: v==='yes'};
+    }
+    const v = answers[f._id];
+    return {type:'txt', label:f.label, unit:f.unit, value:(v&&String(v).trim())?String(v):''};
+  });
+}
+
+async function generatePdf(){
+  const btn = document.getElementById('pdfBtn');
+  btn.classList.add('loading'); btn.disabled = true;
+  await new Promise(r=>setTimeout(r,30)); // let UI paint the spinner
+  try{
+    const sheet = SHEET_BY_ID[currentSheetId];
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({unit:'pt', format:'a4'});
+    const pageW = doc.internal.pageSize.getWidth();
+    const pageH = doc.internal.pageSize.getHeight();
+    const marginX = 40;
+
+    const NAVY = [10,26,60];
+    const NAVY2 = [14,35,84];
+    const BLUE = [36,84,224];
+    const INK = [15,23,42];
+    const INK_MUTED = [90,99,120];
+    const LINE = [214,220,232];
+    const PANEL = [238,241,248];
+    const GOOD = [22,120,75];
+
+    // ---------- checkbox pill drawing ----------
+    function pill(x, y, label, checked, kind){
+      const s = 8.5;
+      doc.setLineWidth(0.8);
+      if(checked){
+        doc.setDrawColor(...(kind==='na'?BLUE:GOOD));
+        doc.setFillColor(...(kind==='na'?BLUE:GOOD));
+        doc.roundedRect(x, y, s, s, 1.6, 1.6, 'FD');
+        doc.setDrawColor(255,255,255); doc.setLineWidth(1.1);
+        doc.line(x+1.6, y+4.6, x+3.4, y+6.6);
+        doc.line(x+3.4, y+6.6, x+7.1, y+2.0);
+      } else {
+        doc.setDrawColor(160,168,186); doc.setFillColor(255,255,255);
+        doc.roundedRect(x, y, s, s, 1.6, 1.6, 'FD');
+      }
+      doc.setFont('helvetica','bold'); doc.setFontSize(7.6);
+      doc.setTextColor(...(checked?INK:INK_MUTED));
+      doc.text(label, x+s+3.5, y+s-1.6);
+      return s;
+    }
+    // ---------- page chrome ----------
+    function drawFooter(){
+      const p = doc.internal.getNumberOfPages();
+      doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(140,148,168);
+      doc.text(sheet.code + '  —  Lift Test Sheets', marginX, pageH-22);
+      doc.text('Page '+p, pageW-marginX, pageH-22, {align:'right'});
+    }
+    function drawHeader(){
+      doc.setFillColor(...NAVY);
+      doc.rect(0,0,pageW,66,'F');
+      doc.setFillColor(...NAVY2); doc.rect(0,62,pageW,4,'F');
+      doc.setTextColor(140,170,255); doc.setFont('helvetica','bold'); doc.setFontSize(9);
+      doc.text(sheet.code, marginX, 26);
+      doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(15.5);
+      doc.text(sheet.name.toUpperCase() + ' — TEST RECORD', marginX, 46);
+      doc.setTextColor(190,200,225); doc.setFont('helvetica','normal'); doc.setFontSize(8.6);
+      doc.text('In conjunction with '+sheet.standard, marginX, 58);
+      const now = new Date();
+      doc.setTextColor(170,182,215); doc.setFontSize(7.6);
+      doc.text('Generated '+now.toLocaleDateString()+' '+now.toLocaleTimeString(), pageW-marginX, 26, {align:'right'});
+    }
+    drawHeader();
+
+    let cursorY = 84;
+
+    function tableCaption(title){
+      if(cursorY > 84){
+        cursorY += 4;
+      }
+      doc.setDrawColor(...LINE); doc.setLineWidth(0.6);
+      doc.line(marginX, cursorY, pageW-marginX, cursorY);
+      cursorY += 16;
+      doc.setTextColor(...INK); doc.setFont('helvetica','bold'); doc.setFontSize(12.5);
+      doc.text(title, marginX, cursorY);
+      cursorY += 12;
+    }
+
+    // ---------- Basic info (BS 8486-3 cover table) ----------
+    const basicTbl = sheet.tables.find(t=>t.kind==='basicinfo');
+    if(basicTbl){
+      tableCaption(basicTbl.title);
+      const rows = [
+        ['Site address', siteInfo.site], ['Installer', siteInfo.installer],
+        ['Layout drawing ref.', siteInfo.drawing], ['Lift serial number', siteInfo.serial],
+        ['Electrical wiring diagram no.', siteInfo.wiring], ['Model / type', siteInfo.model],
+      ];
+      doc.autoTable({
+        startY: cursorY, margin:{left:marginX, right:marginX, bottom:40},
+        theme:'grid', styles:{fontSize:9, cellPadding:6, lineColor:LINE, lineWidth:0.6, textColor:INK},
+        columnStyles:{0:{cellWidth:170, fontStyle:'bold', fillColor:PANEL}, 1:{cellWidth:'auto'}},
+        body: rows.map(([label,val])=>[label, (val&&val.trim())?val:'—']),
+        didDrawPage: ()=>{ drawFooter(); }
+      });
+      cursorY = doc.lastAutoTable.finalY + 14;
+    }
+
+    // ---------- Main tables ----------
+    sheet.tables.forEach(table=>{
+      if(table.kind==='basicinfo' || table.kind==='confirmation') return;
+      tableCaption(table.title);
+
+      const body = [];
+      const rowMeta = [];   // parallel array: answer-lines per row (or null for section header rows)
+      const rowKind = [];   // 'section' | 'item'
+
+      (table.sections||[]).forEach(section=>{
+        body.push([{content: section.title, colSpan:3, styles:{fillColor:PANEL, textColor:INK, fontStyle:'bold', fontSize:9.5, cellPadding:{top:6,bottom:6,left:8,right:8}}}]);
+        rowMeta.push(null); rowKind.push('section');
+
+        section.items.forEach(item=>{
+          const lines = buildAnswerLines(item);
+          let qText = item.text||'';
+          if(item.note) qText += '\n\nNote: ' + item.note;
+          const answerPlaceholder = lines.length ? Array(lines.length).fill(' ').join('\n') : ' ';
+          body.push([
+            {content: item.num||'', styles:{fontStyle:'bold', textColor:BLUE, fontSize:8.6}},
+            {content: qText, styles:{fontSize:8.8, textColor:INK}},
+            {content: answerPlaceholder, styles:{fontSize:8.6}},
+          ]);
+          rowMeta.push(lines); rowKind.push('item');
+        });
+
+        // speed grid appended right after its section (Table 9.1)
+        if(table.extra && table.extra.grid && section.title.indexOf('continued')>=0){
+          const gridLines = 2 + SPEED_GRID_ROWS.length; // header + rows + a little breathing room
+          body.push([{content: Array(gridLines).fill(' ').join('\n'), colSpan:3, styles:{cellPadding:{top:8,bottom:8,left:8,right:8}, fontSize:9.4}}]);
+          rowMeta.push(null); rowKind.push('grid');
+        }
+      });
+
+      doc.autoTable({
+        startY: cursorY,
+        margin:{left:marginX, right:marginX, bottom:40},
+        theme:'grid',
+        head:[['No.','Question','Answer']],
+        headStyles:{fillColor:NAVY, textColor:255, fontSize:8.8, halign:'left'},
+        styles:{lineColor:LINE, lineWidth:0.6, cellPadding:{top:7,bottom:7,left:8,right:6}, valign:'top', overflow:'linebreak'},
+        columnStyles:{0:{cellWidth:30}, 1:{cellWidth:'auto'}, 2:{cellWidth:118}},
+        body: body,
+        didParseCell: (data)=>{
+          if(data.row.section!=='body') return;
+          if(rowKind[data.row.index]==='grid' && data.column.index===0){
+            data.cell.colSpan = 3;
+          }
+        },
+        didDrawCell: (data)=>{
+          if(data.row.section!=='body') return;
+          const kind = rowKind[data.row.index];
+          if(kind==='grid' && data.column.index===0){
+            drawSpeedGridInline(data.cell.x+data.cell.padding('left'), data.cell.y+14, data.cell.width-data.cell.padding('left')-data.cell.padding('right'));
+            return;
+          }
+          if(kind!=='item') return;
+          if(data.column.dataKey!==2 && data.column.index!==2) return;
+          const lines = rowMeta[data.row.index];
+          if(!lines || !lines.length) return;
+          const cell = data.cell;
+          let cy = cell.y + 11;
+          const lh = 13.5;
+          lines.forEach(line=>{
+            if(line.type==='yn'){
+              pill(cell.x+5, cy-7, 'N/A', line.naChecked, 'na');
+              pill(cell.x+5+52, cy-7, 'Yes', line.yesChecked, 'yes');
+            } else if(line.type==='y'){
+              pill(cell.x+5, cy-7, 'Yes', line.yesChecked, 'yes');
+            } else {
+              doc.setFont('helvetica','bold'); doc.setFontSize(7.6); doc.setTextColor(...INK);
+              const lbl = line.label? line.label+': ' : '';
+              const txt = lbl + (line.value||'—') + (line.unit? ' '+line.unit:'');
+              const wrapped = doc.splitTextToSize(txt, cell.width-10);
+              wrapped.forEach((wl,wi)=>{ doc.text(wl, cell.x+5, cy + wi*9); });
+            }
+            cy += lh;
+          });
+        },
+        didDrawPage: ()=>{ drawFooter(); }
+      });
+      cursorY = doc.lastAutoTable.finalY + 16;
+
+      function drawSpeedGridInline(x, y, w){
+        const labelW = 84;
+        const colW = (w - labelW) / SPEED_GRID_COLS.length;
+        doc.setFont('helvetica','bold'); doc.setFontSize(6.6); doc.setTextColor(...INK);
+        let cx = x + labelW;
+        SPEED_GRID_COLS.forEach(c=>{
+          const wl = doc.splitTextToSize(c.label, colW-4);
+          doc.text(wl, cx+2, y);
+          cx += colW;
+        });
+        let ry = y + 15;
+        SPEED_GRID_ROWS.forEach((rowLabel, ri)=>{
+          doc.setFont('helvetica','bold'); doc.setFontSize(7); doc.setTextColor(...INK);
+          doc.text(rowLabel, x, ry);
+          let cx2 = x + labelW;
+          doc.setFont('helvetica','normal');
+          SPEED_GRID_COLS.forEach(col=>{
+            const key = sheet.id+'::grid_r'+ri+'_'+col.key;
+            const v = answers[key];
+            doc.text((v&&String(v).trim())?String(v):'—', cx2+2, ry);
+            cx2 += colW;
+          });
+          ry += 12.5;
+        });
+      }
+    });
+
+    // ---------- Confirmation of conformity ----------
+    const confTbl = sheet.tables.find(t=>t.kind==='confirmation');
+    if(confTbl){
+      tableCaption(confTbl.title);
+      const std = confTbl.extra.standardLabel;
+      const qs = [
+        ['a','Are all the items associated with the installation, for which the lift installer is not responsible, in a suitable state for the installation to be put into service?'],
+        ['b','Does the lift conform to '+std+'?'],
+        ['c','Have all the questions in this test sheet been answered?'],
+      ];
+      const body = qs.map(([k,q])=>[q, ' ']);
+      doc.autoTable({
+        startY: cursorY, margin:{left:marginX, right:marginX, bottom:40},
+        theme:'grid',
+        styles:{lineColor:LINE, lineWidth:0.6, cellPadding:{top:8,bottom:8,left:8,right:6}, valign:'top', fontSize:8.9, textColor:INK},
+        columnStyles:{0:{cellWidth:'auto'}, 1:{cellWidth:70}},
+        body: body,
+        didDrawCell: (data)=>{
+          if(data.row.section!=='body' || data.column.index!==1) return;
+          const rowInfo = qs[data.row.index];
+          if(!rowInfo) return;
+          const k = rowInfo[0];
+          const v = answers[sheet.id+'::confirm_'+k];
+          pill(data.cell.x+5, data.cell.y+11, 'Yes', v==='yes', 'yes');
+        },
+        didDrawPage: ()=>{ drawFooter(); }
+      });
+      cursorY = doc.lastAutoTable.finalY + 18;
+
+      doc.setFont('helvetica','bold'); doc.setFontSize(10.5); doc.setTextColor(...INK);
+      doc.text('Sign-off', marginX, cursorY); cursorY += 10;
+
+      const sigFields = [['name','Name'],['position','Position'],['company','Company'],['date','Date'],['place','Place of signature']];
+      doc.autoTable({
+        startY: cursorY, margin:{left:marginX, right:marginX, bottom:40},
+        theme:'grid',
+        styles:{lineColor:LINE, lineWidth:0.6, cellPadding:6, fontSize:8.9, textColor:INK},
+        columnStyles:{0:{cellWidth:140, fontStyle:'bold', fillColor:PANEL}, 1:{cellWidth:'auto'}},
+        body: sigFields.map(([k,label])=>[label, answers[sheet.id+'::sig_'+k] || '—']),
+        didDrawPage: ()=>{ drawFooter(); }
+      });
+      cursorY = doc.lastAutoTable.finalY + 10;
+    }
+
+    const safeName = sheet.code.replace(/[^A-Za-z0-9]+/g,'_');
+    doc.save('Lift_Test_'+safeName+'.pdf');
+
+    // Reset all answers for this sheet so the next test starts clean
+    Object.keys(answers).forEach(k=>{ if(k.startsWith(sheet.id+'::')) delete answers[k]; });
+    if(sheet.id==='bs8486-3'){ siteInfo = {site:'',installer:'',drawing:'',serial:'',wiring:'',model:''}; }
+
+    showToast('PDF saved — sheet reset for the next test');
+    renderSheet();
+  } catch(err){
+    console.error(err);
+    showToast('Could not generate PDF — please try again');
+  } finally {
+    btn.classList.remove('loading'); btn.disabled = false;
+  }
+}
+
+// ===================== PWA: service worker + install prompt =====================
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(err => console.warn('SW registration failed', err));
+  });
+}
+
+let deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const btn = document.getElementById('installBtn');
+  if (btn) btn.style.display = 'inline-flex';
+});
+function promptInstall(){
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  deferredInstallPrompt.userChoice.finally(() => {
+    deferredInstallPrompt = null;
+    const btn = document.getElementById('installBtn');
+    if (btn) btn.style.display = 'none';
+  });
+}
+
+// ===================== Init =====================
+renderHome();
+</script>
+</body>
+</html>

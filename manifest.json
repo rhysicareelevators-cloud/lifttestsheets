@@ -1,0 +1,16 @@
+{
+  "name": "Lift Test Sheets",
+  "short_name": "Lift Sheets",
+  "description": "BS 8486 lift examination and test sheets — fill on site, export as PDF.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0a1a3c",
+  "theme_color": "#0a1a3c",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
